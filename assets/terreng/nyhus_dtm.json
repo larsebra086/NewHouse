@@ -1,0 +1,17 @@
+{
+  "punkter_per_side": 2049,
+  "avstand_m": 1.0,
+  "grunnhoyde_moh": 180.0,
+  "rader": "nord til sør",
+  "kolonner": "vest til øst",
+  "senter_utm33": [
+    291939,
+    6748635
+  ],
+  "senter_adresse": "Nyhusgutua 56, 2322 Ridabu",
+  "byte_ukomprimert": 16793604,
+  "komprimering": "zstd",
+  "format": "float32 little-endian, meter over grunnhøyde",
+  "kilde": "Kartverket, Nasjonal detaljert høydemodell (DTM), hentet 2026-12-16 via wcs.geonorge.no",
+  "lisens": "CC BY 4.0, © Kartverket"
+}

@@ -18,10 +18,13 @@ func rydd() -> void:
 
 func test_spilleren_star_pa_bakken() -> void:
 	var spiller := _last_hovedscene()
-	spiller.position = Vector3(0, 2, 0)
+	var terreng: Terreng = _hoved.get_node("Terreng")
+	var bakke := terreng.hoyde(spiller.position.x, spiller.position.z)
+	spiller.position.y = bakke + 2.0
 	await vent_fysikk(120)
 	sjekk(spiller.is_on_floor(), "Spilleren skal lande på bakken")
-	sjekk_naer(spiller.position.y, 0.0, 0.05, "Føttene skal stå på bakkenivå")
+	bakke = terreng.hoyde(spiller.position.x, spiller.position.z)
+	sjekk_naer(spiller.position.y, bakke, 0.1, "Føttene skal stå på terrenget")
 	rydd()
 
 
@@ -31,7 +34,7 @@ func test_gange_gir_omtrent_gangfart() -> void:
 	var start := spiller.position
 	spiller.onsket_retning = Vector2(0, -1)
 	await vent_fysikk(120)
-	var strekning := (spiller.position - start).length()
+	var strekning := Vector2(spiller.position.x - start.x, spiller.position.z - start.z).length()
 	# Ca. 2 s gange med 1,4 m/s, minus litt tid til å komme opp i fart.
 	sjekk(strekning > 2.2 and strekning < 2.9, "Gikk %.2f m på 2 s, ventet ca. 2,5 m" % strekning)
 	sjekk(spiller.position.z < start.z, "Fremover skal være mot -Z")
@@ -45,7 +48,7 @@ func test_lop_er_raskere_enn_gange() -> void:
 	spiller.onsket_retning = Vector2(0, -1)
 	spiller.onsker_lop = true
 	await vent_fysikk(60)
-	var strekning := (spiller.position - start).length()
+	var strekning := Vector2(spiller.position.x - start.x, spiller.position.z - start.z).length()
 	sjekk(strekning > 3.5, "Løp skal gi mer enn 3,5 m på 1 s, fikk %.2f m" % strekning)
 	rydd()
 
@@ -53,13 +56,14 @@ func test_lop_er_raskere_enn_gange() -> void:
 func test_hopp_letter_og_lander() -> void:
 	var spiller := _last_hovedscene()
 	await vent_fysikk(30)
+	var start_y := spiller.position.y
 	spiller.onsker_hopp = true
-	var hoyest := 0.0
+	var hoyest := start_y
 	for i in 90:
 		await tre.physics_frame
 		hoyest = maxf(hoyest, spiller.position.y)
 	# Hoppfart 3,5 m/s gir ca. 0,62 m høyde.
-	sjekk_naer(hoyest, 0.62, 0.08, "Hopphøyde")
+	sjekk_naer(hoyest - start_y, 0.62, 0.08, "Hopphøyde")
 	sjekk(spiller.is_on_floor(), "Spilleren skal ha landet igjen")
 	rydd()
 

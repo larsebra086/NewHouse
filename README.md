@@ -20,7 +20,13 @@ Planen med alle faser ligger i [Claude-dokumentet for prosjektet](https://claude
 
 ## Status
 
-Fase 1: en spiller som går rundt på et flatt testområde med en kube på 1 × 1 × 1 m og en vegg på 4 × 2,4 m for å kjenne på målestokken.
+Fase 2 (pågår): ekte terreng for 2 × 2 km rundt gården fra Kartverkets høydemodell med 1 m oppløsning. Du starter på tunet, og øverst til venstre ser du hvor du er og hvor mange meter over havet du står. Jorder, skog, veier og bygninger kommer i neste steg.
+
+Fase 1 (ferdig): en spiller som går, løper og hopper.
+
+## Terrengdata
+
+`assets/terreng/nyhus_dtm.hoyde` er høydemodellen, komprimert, og `nyhus_dtm.json` beskriver den. Kilde: © Kartverket, Nasjonal detaljert høydemodell, lisens CC BY 4.0. Origo i spillet er adressepunktet for Nyhusgutua 56 (UTM 33: 291939 Ø, 6748635 N). X går mot øst, -Z mot nord.
 
 ## Mapper
 

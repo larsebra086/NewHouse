@@ -25,6 +25,7 @@ const STENDER_LENGDE: Array[float] = [2.10, 1.80] # foran, bak
 const TAK_EGENVEKT := 250.0 # N/m², taktro og takpapp
 const FUNDAMENT_STIVHET := 2.0e8 # N/m
 const SPERR_OPPLEGG_STIVHET := 1.0e9 # N/m
+const TAKTRO_MAKS_SPENN := 1.3 # m. Taktroa raser hvis det blir lenger enn dette mellom hele sperrer.
 const LOS_DEL_TALER := 300.0 # N/m². Mer last enn dette, så glir en løs del av.
 
 const TYPER: Array[String] = ["fundament", "svill", "stender", "rem", "sperr", "tak"]
@@ -205,6 +206,8 @@ func _finn_brudd(res: Dictionary, sno_mark: float) -> Array[Dictionary]:
 		elif r.get("utn_brudd", 0.0) > 1.0:
 			var hva := "knakk ut" if d.type == "stender" else "knakk"
 			ut.append({"id": id, "grunn": hva})
+	if barer("tak_0") and ut.is_empty() and _taktro_spenn() > TAKTRO_MAKS_SPENN:
+		ut.append({"id": "tak_0", "grunn": "fikk for langt mellom sperrene og raste ned"})
 	# Bare de verste først, så lasten rekker å fordele seg før neste del vurderes.
 	if ut.size() > 1:
 		var los := ut.filter(func(b): return b.grunn.begins_with("var ikke"))
@@ -213,6 +216,22 @@ func _finn_brudd(res: Dictionary, sno_mark: float) -> Array[Dictionary]:
 		ut.sort_custom(func(a, b): return res.deler[a.id].get("utn_brudd", 9.0) > res.deler[b.id].get("utn_brudd", 9.0))
 		return [ut[0]]
 	return ut
+
+
+## Lengste avstand taktroa må spenne mellom to hele sperrer, m.
+func _taktro_spenn() -> float:
+	var xs: Array[float] = []
+	var pos := sperr_posisjoner()
+	for i in pos.size():
+		if barer(del_id("sperr", i)):
+			xs.append(pos[i])
+	if xs.size() < 2:
+		return BREDDE
+	# Taket stikker litt utenfor endesperrene, så en manglende endesperr gir et langt utheng.
+	var lengst := maxf(xs[0] - pos[0], pos[pos.size() - 1] - xs[xs.size() - 1]) * 2.0
+	for i in xs.size() - 1:
+		lengst = maxf(lengst, xs[i + 1] - xs[i])
+	return lengst
 
 
 ## Regner gjennom hele boden for en gitt snølast på mark (N/m²) uten å endre noe.

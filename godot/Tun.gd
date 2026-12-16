@@ -311,9 +311,18 @@ func freight(dt: float):
 		fork = clampf(fork+1.5*dt*(float(Input.is_key_pressed(KEY_I))-float(Input.is_key_pressed(KEY_K))),0.05,2.8)
 	else:
 		motion_speed = 0
-	tractor += Vector2(sin(bearing),-cos(bearing))*motion_speed*dt
-	tractor.x = clampf(tractor.x,-11,6 if tractor.y>169 else 12)
-	tractor.y = clampf(tractor.y,52,203)
+	var next := tractor+Vector2(sin(bearing),-cos(bearing))*motion_speed*dt
+	var can_drive: bool = next.x>=data.gridAxis.front()+4 and next.x<=data.gridAxis.back()-4 and next.y>=data.gridAxis.front()+4 and next.y<=data.gridAxis.back()-4
+	for along in [-1.55,0.0,1.55]:
+		for across in [-0.9,0.0,0.9]:
+			var sample_pos := next+Vector2(across,along).rotated(bearing)
+			if blocked(Vector3(sample_pos.x,0,sample_pos.y)):
+				can_drive = false
+	if can_drive:
+		tractor = next
+	else:
+		motion_speed = 0
+		assist = false
 	var base := Vector3(tractor.x,0,tractor.y)
 	base.y = terrain(base)+0.14
 	for j in range(20,parts.size()):

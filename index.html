@@ -76,7 +76,7 @@ function road(points,w,y=.03,c=0xc1b9a6){
 }
 for(let j=0;j<gridAxis.length-1;j++)for(let i=0;i<gridAxis.length-1;i++){
  let p=(u,v)=>[gridAxis[u],heights[v][u],gridAxis[v]]
- let col=Math.floor(gridAxis[i]/10)%2?0x9e994e:0xaaa456
+ let col=Math.floor(gridAxis[i]/90)%2?0x8f9350:0x979453
  quad(p(i,j+1),p(i+1,j+1),p(i+1,j),p(i,j),col)
 }
 road([[484,2820],[492,1950],[488,1500],[510,1080],[519,930]],3.6)
@@ -245,6 +245,16 @@ function tree(x,z,h){
 for(let [x,z] of [[190,240],[206,430],[166,375],[260,135],[318,152],[393,189],[398,260],[430,110],[375,411],[546,449],[532,498],[496,571],[472,643],[437,680],[760,365],[714,391],[777,288],[200,510],[135,537],[292,601],[371,656],[535,606]])tree(x,z,8+rnd()*7)
 for(let i=0;i<22;i++)for(let s of [-1,1])tree(503+i*4+s*21,100-i*45,10+rnd()*4)
 for(let i=0;i<160;i++)tree(-630+rnd()*320,rnd()*2110-640,12+rnd()*9)
+// Field-edge vegetation follows the terrain. The seeded layout remains stable.
+for(let i=0;i<6200;i++){
+ const side=i%2?1:-1,z=-205+rnd()*570;
+ const x=side*(side>0?76+rnd()*2.3:65+rnd()*2.7)+Math.sin(z*.026)*2.6;
+ const y=ground(x,z),height=.23+rnd()*.37,width=.016+rnd()*.036;
+ const tip=[x+.075,y+height,z+.04],color=i%4?0x788249:0x9a9854;
+ tri([x-width,y,z],[x+width,y,z],tip,color);
+ tri([x,y,z-width],[x,y,z+width],tip,color);
+}
+
 for(let [x,z,w,t] of [[364,603,23,19],[317,565,5,109],[453,461,25,109],[193,348,16,107]])box(placed(X(x),Z(z),t*rad),0,0,0,w,1.13,.88,0x425e30)
 let crate=[X(562),ground(X(562),Z(388))+.11,Z(388)]
 g=2;box(O,0,0,0,.86,.66,.63,0xb77b42);for(let s of [-1,1])box(O,s*.32,0,0,.08,.69,.66,0xe4ba7b)
@@ -393,6 +403,7 @@ for(let j=0;j<52;j++)for(let i=0;i<44;i++){
  quad(grassPoint(u,v+.25),grassPoint(u+.25,v+.25),grassPoint(u+.25,v),grassPoint(u,v),0x486b2f,.91+rnd()*.15)
 }
 g=0
+const wheelGeometry=[[],[],[]];
 const goods=[['Konstruksjonsvirke · 20 lengder',1890,0xe0b376],['Kryssfiner · 8 plater',2480,0xc58d53],['Betong · 12 sekker',1140,0xb6babe],['Skruer · 10 esker',790,0x44717b],['Gressfrø · 4 sekker',620,0x739447],['Gjerde · 20 stolper',1450,0x99683f]]
 const tractors=[['Valtra',0xb4382a,8],['John Deere',0x408445,7.5],['New Holland',0x2b619e,8.5]]
 const driveLine=[[6,56],[4,80],[1,112],[-2,151],[-2,190]]
@@ -425,26 +436,78 @@ const driveLine=[[6,56],[4,80],[1,112],[-2,151],[-2,190]]
  part(0,.91,-2.05,1.11,.62,.075,tire)
  for(let j=0;j<6;j++)part(0,1+j*.08,-2.1,.78,.018,.02,0x8a9996)
  part(0,1,.6,1.56,.45,1.79,col);part(0,2.8,.59,1.98,.2,2.12,col)
- part(0,1.49,1.43,1.6,1.32,.07,0x65848b)
+ part(0,1.49,1.43,1.6,.24,.07,0x526668)
  for(let s of [-1,1]){
- part(s*.79,1.45,.58,.07,1.36,1.74,0x54727a)
+ part(s*.79,1.45,.58,.07,.18,1.74,0x404e4e)
  for(let z of [-.32,1.47])part(s*.8,1.3,z,.105,1.55,.1,tire)
  part(s*.98,1.63,1,.67,.13,1.58,col)
  part(s*.48,1.42,-2.1,.22,.13,.08,0xfff1cf)
  part(s*.73,1.59,1.82,.3,.14,.08,0xe74021)
  for(let rear of [0,1]){
- let r=rear?.78:.51,z=rear?1.02:-1.35,x=s*1.01
- function pt(t,dx,k){return [x+dx,r+r*k*Math.cos(t),z+r*k*Math.sin(t)]}
- for(let i=0;i<22;i++){
- let t=i*Math.PI/11,u=t+Math.PI/11
- quad(pt(t,-.235,1),pt(t,.235,1),pt(u,.235,1),pt(u,-.235,1),i%2?tire:0x323a3b)
- for(let a of [-1,1]){
- tri(pt(t,a*.235,1),pt(u,a*.235,1),[x+a*.235,r,z],tire)
- tri(pt(t,a*.24,.57),pt(u,a*.24,.57),[x+a*.24,r,z],hub)
+ // Rounded agricultural tyres with raised chevron tread. Vertices are also
+ // recorded per wheel so steering and rotation use the actual axle centres.
+ const startVertex=groups[g].length/6;
+ const radius=rear?.79:.54, axleZ=rear?1.02:-1.35, axleX=s*1.01;
+ const halfWidth=rear?.29:.22, sectors=32;
+ function tyrePoint(t,across,radial){
+  return [axleX+across,radius+Math.cos(t)*radial*radius,axleZ+Math.sin(t)*radial*radius];
+ }
+ const profile=[[-1,.49],[-1,.76],[-.84,.93],[-.55,.975],[.55,.975],[.84,.93],[1,.76],[1,.49]];
+ for(let i=0;i<sectors;i++){
+  const t=i*2*Math.PI/sectors,u=(i+1)*2*Math.PI/sectors;
+  for(let j=1;j<profile.length;j++){
+   const [a,r]=profile[j-1],[b,h]=profile[j];
+   quad(tyrePoint(t,a*halfWidth,r),tyrePoint(u,a*halfWidth,r),tyrePoint(u,b*halfWidth,h),tyrePoint(t,b*halfWidth,h),j===4?0x252924:0x303330);
+  }
+  for(const sign of [-1,1]){
+   const face=sign*halfWidth,rim=.50;
+   tri(tyrePoint(t,face,rim),tyrePoint(u,face,rim),tyrePoint(0,face,0),hub);
+   quad(tyrePoint(t,face,rim),tyrePoint(u,face,rim),tyrePoint(u,face*1.08,.43),tyrePoint(t,face*1.08,.43),0xa5a39a);
+   tri(tyrePoint(t,face*1.09,.43),tyrePoint(u,face*1.09,.43),tyrePoint(0,face*1.17,0),hub);
+   if(i%2===0){
+    let l=t+.23,side=sign*halfWidth*.9;
+    let corner=[tyrePoint(t,0,.977),tyrePoint(t+.085,0,.977),tyrePoint(l+.085,side,.94),tyrePoint(l,side,.94)];
+    let top=[tyrePoint(t,0,1.031),tyrePoint(t+.085,0,1.031),tyrePoint(l+.085,side,.985),tyrePoint(l,side,.985)];
+    quad(...top,0x373a33);
+    for(let k=0;k<4;k++)quad(corner[k],corner[(k+1)%4],top[(k+1)%4],top[k],0x262a25);
+   }
+  }
+ }
+ for(let i=0;i<8;i++){
+  let t=i*Math.PI/4;
+  part(axleX+s*halfWidth*1.18,radius+Math.cos(t)*radius*.23,axleZ+Math.sin(t)*radius*.23,.045,.055,.055,0xa9aaa2)
+ }
+ wheelGeometry[index].push({start:startVertex,end:groups[g].length/6,axleX,axleZ,radius,front:!rear});
+
  }
  }
+ // Steering wheel, dashboard, pedals, sprung seat, steps and rear hitch.
+ function tube(a,b,r,color,sides=9){
+  const v=b.map((n,i)=>n-a[i]),length=Math.hypot(...v);
+  const axis=v.map(n=>n/length),ref=Math.abs(axis[1])>.88?[1,0,0]:[0,1,0];
+  function cross(u,w){return [u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0]]}
+  let e=cross(axis,ref),mag=Math.hypot(...e);e=e.map(n=>n/mag);let f=cross(axis,e)
+  function vertex(p,k){let t=k*2*Math.PI/sides;return p.map((n,i)=>n+r*(Math.cos(t)*e[i]+Math.sin(t)*f[i]))}
+  for(let i=0;i<sides;i++)quad(vertex(a,i),vertex(a,i+1),vertex(b,i+1),vertex(b,i),color)
  }
+ let wheelCenter=[0,1.94,-.04]
+ function rim(t){return [.29*Math.cos(t),1.94+.15*Math.sin(t),-.04+.24*Math.sin(t)]}
+ for(let k=0;k<24;k++){let t=k*Math.PI/12;tube(rim(t),rim(t+Math.PI/12),.023,0x252a29);if(k%8===0)tube(wheelCenter,rim(t),.018,0x333735)}
+ tube([0,1.47,-.37],wheelCenter,.047,0x414542)
+ part(0,1.55,-.37,.82,.23,.25,0x3d4240)
+ part(0,1.72,-.232,.42,.053,.018,0x789592)
+ for(let s of [-1,1]){
+  tube([s*.77,2.69,.04],[s*1.18,2.76,-.10],.025,0x343a3b)
+  part(s*1.22,2.48,-.1,.23,.36,.1,0x313b3c);part(s*1.22,2.53,-.04,.195,.26,.02,0x9aaeb1)
+  tube([s*.77,1.35,.45],[s*1.02,.49,.25],.032,0x464b48)
+  for(let i=0;i<3;i++)part(s*(1.01-i*.07),.41+i*.25,.25,.30,.065,.48,0x424847)
+  tube([s*.49,.7,1.65],[s*.58,.45,2.16],.066,0x444c4a)
+  part(s*.48,2.76,-.48,.3,.12,.12,0xf2edce)
  }
+ part(0,1.45,.76,.59,.15,.54,0x464949);part(0,1.60,1.02,.58,.55,.13,0x3e4342)
+ part(.49,1.49,.47,.21,.17,.55,0x343a37)
+ tube([.5,1.59,.46],[.52,1.85,.34],.029,0x333635)
+ part(.52,1.82,.34,.075,.08,.085,0xc17b34)
  part(.6,1.5,-.67,.13,1.19,.12,tire);part(.66,3,.8,.16,.19,.16,amber)
  }
  groups.push([]);g=23
@@ -499,7 +562,15 @@ void main(){
  bool turf=tint.g>tint.r*.975 && tint.g>tint.b*1.32;
  bool gravel=abs(tint.r-tint.g)<.09 && tint.r>tint.b && tint.b>.31;
  float textureScale=1.;
- if(turf){textureScale=.78+.25*broad+.18*medium+distFade*(fine-.5)*.45;}
+ if(turf){
+  float row=uv.x*.923+uv.y*.385;
+  float furrows=sin(row*16.+.55*sin(uv.y*.6));
+  float tracks=abs(mod(row+12.,24.)-12.);
+  float tramline=1.-smoothstep(.10,.27,abs(tracks-.83));
+  float cultivated=step(65.,abs(uv.x)) + (1.-step(65.,abs(uv.x)))*step(80.,abs(uv.y));
+  float nearField=(1.-smoothstep(14.,45.,depth));
+  textureScale=.79+.24*broad+.19*medium+distFade*(fine-.5)*.48+cultivated*(furrows*.085*nearField-tramline*.14);
+ }
  else if(gravel){textureScale=.82+.23*medium+.15*broad+(fine-.5)*distFade*.46;}
  else{float grain=texture2D(surfaceNoise,vec2(pos.x+pos.z,pos.y*.12)*.9).r;
  textureScale=.94+.12*grain*distFade;}
@@ -725,7 +796,41 @@ function loadPallet(){
  else if(loaded&&roadDist(0)<5){stock[goodsId]++;notice='Levert · '+goods[goodsId][0];goodsId=-1;loaded=false;assisted=false}
  saveJob()
 }
-let driverCam=true,driverLook=0;
+let driverCam=true,driverLook=0,steer=0,travel=0,gradeSide=0,gradeLength=0;
+const tractorObstacles=walls.filter(a=>a[5]<4).map(([x,z,t,w,d,id])=>[x,z,t,w/2,d/2,id]);
+function tractorBlocked(px,pz,heading){
+ const sn=Math.sin(heading),cs=Math.cos(heading);
+ for(const longitudinal of [-1.55,0,1.55]){
+  const a=px-sn*longitudinal,b=pz+cs*longitudinal;
+  for(const obstacle of tractorObstacles){
+   const [u,v,rotation,halfWidth,halfDepth,id]=obstacle;
+   if(id===1&&open)continue;
+   const du=a-u,dv=b-v;
+   if(Math.abs(du)>halfWidth+halfDepth+2||Math.abs(dv)>halfWidth+halfDepth+2)continue;
+   const c=Math.cos(rotation),s=Math.sin(rotation);
+   if(Math.abs(du*c+dv*s)<halfWidth+.96&&Math.abs(dv*c-du*s)<halfDepth+.96)return true;
+  }
+ }
+ return false;
+}
+function sampleChassis(){
+ const sn=Math.sin(angle),cs=Math.cos(angle);
+ function wheelHeight(u,v){return ground(tx+u*cs-v*sn,tz+u*sn+v*cs)}
+ const fl=wheelHeight(-1.01,-1.35),fr=wheelHeight(1.01,-1.35);
+ const rl=wheelHeight(-1.01,1.02),rr=wheelHeight(1.01,1.02);
+ gradeSide=(fr+rr-fl-rl)/4.04;
+ gradeLength=(rl+rr-fl-fr)/4.74;
+ return (fl+fr+rl+rr)*.25+.14;
+}
+function nearestRouteDistance(){
+ let nearest=Infinity
+ for(let i=1;i<driveLine.length;i++){
+  let [a,b]=driveLine[i-1],[c,d]=driveLine[i],u=c-a,v=d-b;
+  let t=clamp(((tx-a)*u+(tz-b)*v)/(u*u+v*v))
+  nearest=Math.min(nearest,Math.hypot(tx-a-u*t,tz-b-v*t))
+ }return nearest
+}
+
 function tradeKey(k){
  if(!truck&&k!=='KeyL')return false
  if(shopOpen){
@@ -742,10 +847,10 @@ function tradeKey(k){
  if(!truck){x=tx;z=tz;y=ground(x,z)+1.8;saveJob()}
  return true
  }
- if(k==='KeyJ'){assisted=!assisted;km=0;notice=''}
+ if(k==='KeyJ'){km=0;if(!assisted&&nearestRouteDistance()>9){notice='Kjør til veien mellom tunet og butikken for automatikk';return true}assisted=!assisted;notice=''}
  if(k==='KeyC'&&!loaded&&Math.abs(km)<.4)make=(make+1)%3
  if(k==='KeyV'){if(driverCam){driverCam=false;topCam=false}else if(!topCam)topCam=true;else{driverCam=true;topCam=false}driverLook=0}
- if(k==='KeyR'){tx=6;tz=56;angle=Math.PI;km=0;assisted=false;saveJob()}
+ if(k==='KeyR'){tx=6;tz=56;angle=Math.PI;km=steer=0;assisted=false;notice='';saveJob()}
  if(k==='KeyE'&&goodsId<0&&roadDist(4)<5&&Math.abs(km)<.4){shopOpen=true;km=0;catalog()}
  if(k==='KeyF')loadPallet()
  if(k==='Space'){km=0;assisted=false}
@@ -754,9 +859,23 @@ function tradeKey(k){
 const dyn=groups.slice(20).map(a=>new Float32Array(a))
 function pose(i,a,h,b,theta,lift=0,tilt=0,stretch=1){
  let c=Math.cos(theta),s=Math.sin(theta),v=dyn[i-20],src=groups[i]
+ const wheels=i>=20&&i<=22?wheelGeometry[i-20]:[]
+ const wheelStates=wheels.map(w=>({...w,sinSpin:Math.sin(-travel/w.radius),cosSpin:Math.cos(-travel/w.radius),sinSteer:w.front?Math.sin(steer):0,cosSteer:w.front?Math.cos(steer):1}))
+ const ct=Math.cos(tilt),st=Math.sin(tilt)
+ let wheelIndex=0
  for(let k=0;k<src.length;k+=6){
- let u=src[k],q=src[k+1],r=src[k+2]*stretch,zz=r*Math.cos(tilt)+q*Math.sin(tilt)
- v[k]=a+c*u-s*zz;v[k+1]=h+lift+q*Math.cos(tilt)-r*Math.sin(tilt);v[k+2]=b+s*u+c*zz
+ let u=src[k],q=src[k+1],r=src[k+2]*stretch
+ while(wheelIndex<wheelStates.length&&k>=wheelStates[wheelIndex].end*6)wheelIndex++
+ const wheel=wheelStates[wheelIndex]
+ if(wheel&&k>=wheel.start*6){
+  const dy=q-wheel.radius,dz=r-wheel.axleZ,dx=u-wheel.axleX
+  const wheelZ=dy*wheel.sinSpin+dz*wheel.cosSpin
+  q=wheel.radius+dy*wheel.cosSpin-dz*wheel.sinSpin
+  u=wheel.axleX+dx*wheel.cosSteer-wheelZ*wheel.sinSteer
+  r=wheel.axleZ+dx*wheel.sinSteer+wheelZ*wheel.cosSteer
+ }
+ const zz=r*ct+q*st
+ v[k]=a+c*u-s*zz;v[k+1]=h+lift+q*ct-r*st+(i<26||loaded?gradeSide*u+gradeLength*zz:0);v[k+2]=b+s*u+c*zz
  }
  gl.bindBuffer(gl.ARRAY_BUFFER,buffers[i]);gl.bufferData(gl.ARRAY_BUFFER,v,gl.DYNAMIC_DRAW)
 }
@@ -778,23 +897,30 @@ function driveJob(dt){
  let aim=((keys.KeyW||0)-.55*(keys.KeyS||0))*max
  if(loaded&&fork<.25)aim*=.22
  km+=Math.max(-5*dt,Math.min(5*dt,aim-km))
- angle+=((keys.KeyD||0)-(keys.KeyA||0))*dt*Math.min(1.1,Math.abs(km)*.45)*(km<0?-1:1)
+ const requestedSteer=((keys.KeyD||0)-(keys.KeyA||0))*.54
+ steer+=Math.max(-1.5*dt,Math.min(1.5*dt,requestedSteer-steer))
+ const proposedAngle=angle+km*dt*Math.tan(steer)/2.37
+ if(!tractorBlocked(tx,tz,proposedAngle))angle=proposedAngle
  fork=Math.min(2.8,Math.max(.05,fork+dt*1.5*((keys.KeyI||0)-(keys.KeyK||0))))
  }
  let sn=Math.sin(angle),cs=Math.cos(angle)
- tx=Math.min(tz>169?6:12,Math.max(-11,tx+km*dt*sn));tz=Math.min(203,Math.max(52,tz-km*dt*cs))
- let h=ground(tx,tz)+.14
+ const nextX=tx+km*dt*sn,nextZ=tz-km*dt*cs
+ const min=gridAxis[0]+4,maxPos=gridAxis[gridAxis.length-1]-4
+ if(nextX<min||nextX>maxPos||nextZ<min||nextZ>maxPos||tractorBlocked(nextX,nextZ,angle)){
+  km=0;assisted=false
+ }else{tx=nextX;tz=nextZ;travel+=km*dt}
+ const h=sampleChassis()
  pose(20+make,tx,h,tz,angle);pose(23,tx,h,tz,angle,fork)
  let slope=Math.atan2(fork+.49-1.53,2.31)
  for(let i of [24,25])pose(i,tx,h,tz,angle,1.53,slope,2.31/2.36/Math.cos(slope))
  if(goodsId>=0){if(loaded)pose(26+goodsId,tx+sn*2.97,h,tz-cs*2.97,angle,fork+.08)
  else pose(26+goodsId,-2,ground(-2,193)+.155,193,Math.PI)}
  yaw=angle;pitch=-.48;x=tx-sn*9;z=tz+cs*9;y=h+6.3
- if(driverCam){x=tx-sn*.41;z=tz+cs*.41;y=h+2.35;yaw=angle+driverLook;pitch=-.11}
+ if(driverCam){x=tx-sn*.41;z=tz+cs*.41;y=h+2.35;yaw=angle+driverLook;pitch=-.13-Math.atan(gradeLength)*.8}
  if(topCam){x=tx;z=tz;y=h+19;pitch=-Math.PI/2;yaw=0}
 }
 function parkTractor(){
- const h=ground(tx,tz)+.14
+ const h=sampleChassis()
  pose(20+make,tx,h,tz,angle);pose(23,tx,h,tz,angle,fork)
  const slope=Math.atan2(fork-1.04,2.31)
  for(const i of [24,25])pose(i,tx,h,tz,angle,1.53,slope,2.31/2.36/Math.cos(slope))
@@ -806,6 +932,7 @@ function jobUI(){
  let list=stock.map((n,i)=>n?goods[i][0].split(' ·')[0]+' × '+n:'').filter(Boolean).join('<br>')
  let info=credit+' kr · '+(assisted?'Automatisk':'Manuell')+'<br>Gafler '+fork.toFixed(2)+' m<br>'+(goodsId<0?'Tom':(loaded?'På gaflene':'Klar til henting')+'<br>'+goods[goodsId][0])+'<hr>Gårdslager<br>'+(list||'Ingen varer')+(!saveOK?'<br>Kun lagret i økten':'')
  if($('mstats').innerHTML!==info)$('mstats').innerHTML=info
+ if(!assisted&&nearestRouteDistance()>9){$('hint').textContent=notice.startsWith('Kjør til veien')?notice:'Fri kjøring · V bytter kamera · R tilbake til tunet';return}
  let goal=loaded?0:4,delta=Math.atan2(driveLine[goal][0]-tx,tz-driveLine[goal][1])-angle
  let arrow=['↑','↗','→','↘','↓','↙','←','↖'][(Math.round(delta*4/Math.PI)%8+8)%8]
  $('hint').textContent=shopOpen?'Velg vare i butikken':(shop&&!loaded||home&&loaded)?Math.abs(km)>.4?'Stopp · Mellomrom':goodsId<0?'E · Åpne bygdehandelen':fork>.23?'K · Senk gaflene':loaded?'F · Lever på gården':'F · Fest pallen':loaded&&fork<.25?'I · Løft pallen til transporthøyde':(notice&&home?notice+' · ':'')+arrow+' '+(loaded?'Tunet':'Bygdehandel')+' · '+Math.round(roadDist(goal))+' m'

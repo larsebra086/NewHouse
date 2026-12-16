@@ -1,0 +1,53 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/bygg/byggeplass.gd" id="1_plass"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="2_spiller"]
+
+[sub_resource type="ProceduralSkyMaterial" id="Himmelmateriale"]
+sky_top_color = Color(0.38, 0.55, 0.78, 1)
+sky_horizon_color = Color(0.78, 0.83, 0.88, 1)
+ground_horizon_color = Color(0.6, 0.62, 0.58, 1)
+
+[sub_resource type="Sky" id="Himmel"]
+sky_material = SubResource("Himmelmateriale")
+
+[sub_resource type="Environment" id="Miljo"]
+background_mode = 2
+sky = SubResource("Himmel")
+ambient_light_source = 3
+tonemap_mode = 2
+ssao_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="Grus"]
+albedo_color = Color(0.45, 0.42, 0.36, 1)
+roughness = 1.0
+
+[sub_resource type="BoxMesh" id="Bakkeflate"]
+material = SubResource("Grus")
+size = Vector3(60, 1, 60)
+
+[sub_resource type="BoxShape3D" id="Bakkeform"]
+size = Vector3(60, 1, 60)
+
+[node name="Byggeplass" type="Node3D"]
+script = ExtResource("1_plass")
+
+[node name="Miljo" type="WorldEnvironment" parent="."]
+environment = SubResource("Miljo")
+
+[node name="Sol" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866, -0.354, 0.354, 0, 0.707, 0.707, -0.5, -0.612, 0.612, 0, 20, 0)
+shadow_enabled = true
+directional_shadow_max_distance = 80.0
+
+[node name="Bakke" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+
+[node name="Flate" type="MeshInstance3D" parent="Bakke"]
+mesh = SubResource("Bakkeflate")
+
+[node name="Form" type="CollisionShape3D" parent="Bakke"]
+shape = SubResource("Bakkeform")
+
+[node name="Spiller" parent="." instance=ExtResource("2_spiller")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4.5)

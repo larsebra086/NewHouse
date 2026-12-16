@@ -1,0 +1,38 @@
+{
+  "_om": "Kornarter. Avling i kg per dekar, pris i kr per kg oppnådd hos kjøper (etter trekk). Kostnader i kr per dekar. Kilde: NIBIO referansebruk 2 (korn) 2026 og jordbruksavtalen 2026-2027. Se kilder.md.",
+  "bygg": {
+    "navn": "Bygg",
+    "normalavling_kg_daa": 460,
+    "pris_kr_kg": 3.72,
+    "malpris_kr_kg": 4.08,
+    "saakorn_kr_daa": 200,
+    "gjodsel_kr_daa": 400,
+    "plantevern_kr_daa": 120,
+    "kalk_kr_daa": 28,
+    "tillegg_arealtilskudd_kr_daa": 0
+  },
+  "havre": {
+    "navn": "Havre",
+    "normalavling_kg_daa": 450,
+    "pris_kr_kg": 3.84,
+    "malpris_kr_kg": 4.04,
+    "saakorn_kr_daa": 190,
+    "gjodsel_kr_daa": 380,
+    "plantevern_kr_daa": 110,
+    "kalk_kr_daa": 28,
+    "tillegg_arealtilskudd_kr_daa": 0
+  },
+  "hvete": {
+    "navn": "Vårhvete",
+    "normalavling_kg_daa": 490,
+    "pris_kr_kg": 4.47,
+    "pris_mathvete_kr_kg": 5.00,
+    "pris_forhvete_kr_kg": 3.90,
+    "malpris_kr_kg": 5.37,
+    "saakorn_kr_daa": 250,
+    "gjodsel_kr_daa": 470,
+    "plantevern_kr_daa": 160,
+    "kalk_kr_daa": 28,
+    "tillegg_arealtilskudd_kr_daa": 165
+  }
+}

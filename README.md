@@ -17,6 +17,7 @@ Planen med alle faser ligger i [Claude-dokumentet for prosjektet](https://claude
 | Shift | Løp |
 | Mellomrom | Hopp |
 | Esc | Slipp musen |
+| K | Åpne og lukke gårdskontoret |
 
 ## Status
 
@@ -28,10 +29,15 @@ Fase 1 (ferdig): en spiller som går, løper og hopper.
 
 `assets/terreng/nyhus_dtm.hoyde` er høydemodellen, komprimert, og `nyhus_dtm.json` beskriver den. Kilde: © Kartverket, Nasjonal detaljert høydemodell, lisens CC BY 4.0. Origo i spillet er adressepunktet for Nyhusgutua 56 (UTM 33: 291939 Ø, 6748635 N). X går mot øst, -Z mot nord.
 
+## Gårdsøkonomi
+
+Gården er også en bedrift. Trykk **K** for gårdskontoret, der du planlegger jordene, regner på maskiner og bygg, tar opp lån og ser regnskapet. Se [okonomi/README.md](okonomi/README.md).
+
 ## Mapper
 
 - `scenes/` scener (`main.tscn` er startscenen)
 - `scripts/` spillkode i GDScript
+- `okonomi/` gårdsøkonomien: tall, regnestykker og gårdskontoret
 - `tests/` automatiske tester
 - `arkiv/` den forrige versjonen (nettleserutgave og gammelt Godot-prosjekt), ikke i bruk
 

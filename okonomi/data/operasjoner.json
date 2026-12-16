@@ -1,0 +1,9 @@
+{
+  "_om": "Arbeid på jordet. timer_daa = maskintimer per dekar med egen maskin. leie_kr_daa = pris for å leie inn en leiekjører (anslag). maskintype = hvilken maskin du må eie for å gjøre jobben selv (pluss en traktor hvis trenger_traktor).",
+  "plying": {"navn": "Pløying", "maskintype": "plog", "trenger_traktor": true, "timer_daa": 0.12, "leie_kr_daa": 230},
+  "harving": {"navn": "Harving", "maskintype": "harv", "trenger_traktor": true, "timer_daa": 0.07, "leie_kr_daa": 130},
+  "saaing": {"navn": "Såing og gjødsling", "maskintype": "saamaskin", "trenger_traktor": true, "timer_daa": 0.08, "leie_kr_daa": 160},
+  "sproyting": {"navn": "Sprøyting", "maskintype": "sproyte", "trenger_traktor": true, "timer_daa": 0.04, "leie_kr_daa": 80},
+  "tresking": {"navn": "Tresking", "maskintype": "skurtresker", "trenger_traktor": false, "timer_daa": 0.09, "leie_kr_daa": 260},
+  "korntransport": {"navn": "Korntransport", "maskintype": "korntilhenger", "trenger_traktor": true, "timer_daa": 0.05, "leie_kr_daa": 60}
+}

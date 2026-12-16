@@ -3,16 +3,19 @@ class_name Terreng
 extends Node3D
 
 @export var datasti := "res://assets/terreng/nyhus_dtm"
+@export var arealsti := "res://assets/terreng/nyhus_ar5"
 @export var rutestorrelse := 128 # meter per synlig rute
 @export var detaljavstand := 350.0 # meter der rutene bytter fra 1 m til 8 m oppløsning
 
 var kart: Hoydekart
+var areal: Arealkart
 
 const SKYGGER := preload("res://shaders/terreng.gdshader")
 
 
 func _ready() -> void:
 	kart = Hoydekart.last(datasti)
+	areal = Arealkart.last(arealsti)
 	_lag_kollisjon()
 	_lag_ruter()
 
@@ -21,9 +24,26 @@ func hoyde(x: float, z: float) -> float:
 	return kart.hoyde(x, z)
 
 
+## Underlaget på posisjon (x, z), slik kjøretøyene bruker det: asfalt, grus, gress, jord eller gjorme.
+func underlag_pa(x: float, z: float) -> String:
+	match areal.type_pa(x, z):
+		Arealkart.Type.SAMFERDSEL:
+			return "asfalt"
+		Arealkart.Type.BEBYGD:
+			return "grus"
+		Arealkart.Type.FULLDYRKA, Arealkart.Type.OVERFLATEDYRKA:
+			return "jord"
+		Arealkart.Type.MYR:
+			return "gjorme"
+	return "gress"
+
+
 func _lag_kollisjon() -> void:
 	var kropp := StaticBody3D.new()
 	kropp.name = "Kollisjon"
+	kropp.add_to_group("terreng")
+	# Kjøretøy som spør kollideren om underlaget, får svar per posisjon via underlag_pa().
+	kropp.set_meta("terreng", self)
 	var form := HeightMapShape3D.new()
 	form.map_width = kart.punkter_per_side
 	form.map_depth = kart.punkter_per_side
@@ -39,6 +59,7 @@ func _lag_ruter() -> void:
 	var materiale := ShaderMaterial.new()
 	materiale.shader = SKYGGER
 	materiale.set_shader_parameter("hoydekart", tekstur)
+	materiale.set_shader_parameter("arealkart", ImageTexture.create_from_image(areal.som_bilde()))
 	materiale.set_shader_parameter("punkter_per_side", float(kart.punkter_per_side))
 	materiale.set_shader_parameter("avstand", kart.avstand)
 

@@ -22,4 +22,4 @@ func _process(_delta: float) -> void:
 	var p := spiller.global_position
 	var ost_vest := "%.0f m %s" % [absf(p.x), "øst" if p.x >= 0 else "vest"]
 	var nord_sor := "%.0f m %s" % [absf(p.z), "sør" if p.z >= 0 else "nord"]
-	status.text = "%s · %s for adressepunktet · %.1f moh" % [ost_vest, nord_sor, p.y + terreng.kart.grunnhoyde_moh]
+	status.text = "%s · %s for adressepunktet · %.1f moh · %s" % [ost_vest, nord_sor, p.y + terreng.kart.grunnhoyde_moh, terreng.areal.navn_pa(p.x, p.z)]

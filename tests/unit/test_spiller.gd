@@ -73,3 +73,18 @@ func test_hodet_kan_ikke_vippe_rundt() -> void:
 	spiller.snu(Vector2(0, -100000))
 	sjekk(spiller.get_node("Hode").rotation.x <= deg_to_rad(89.01), "Hodet skal stoppe ved rett opp")
 	rydd()
+
+
+func test_spilleren_kan_ikke_ga_gjennom_vegger() -> void:
+	var spiller := _last_hovedscene()
+	var terreng: Terreng = _hoved.get_node("Terreng")
+	# Våningshuset like vest for adressepunktet. Start 10 m øst for midten og gå vestover.
+	var start := Vector2(5.5, -3.2)
+	spiller.position = Vector3(start.x, terreng.hoyde(start.x, start.y) + 0.2, start.y)
+	spiller.rotation.y = deg_to_rad(90) # fremover peker mot vest
+	await vent_fysikk(10)
+	spiller.onsket_retning = Vector2(0, -1)
+	spiller.onsker_lop = true
+	await vent_fysikk(180)
+	sjekk(spiller.position.x > -1.0, "Spilleren skal stoppe ved husveggen, kom til x = %.1f" % spiller.position.x)
+	rydd()

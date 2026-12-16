@@ -1,8 +1,9 @@
-[gd_scene load_steps=10 format=3]
+[gd_scene load_steps=11 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="1_spiller"]
 [ext_resource type="Script" path="res://scripts/hoved.gd" id="2_hoved"]
 [ext_resource type="Script" path="res://scripts/terreng/terreng.gd" id="3_terreng"]
+[ext_resource type="Script" path="res://scripts/terreng/kartobjekter.gd" id="4_objekter"]
 
 [sub_resource type="ProceduralSkyMaterial" id="Himmelmateriale"]
 sky_top_color = Color(0.38, 0.55, 0.78, 1)
@@ -48,6 +49,9 @@ directional_shadow_max_distance = 200.0
 [node name="Terreng" type="Node3D" parent="."]
 script = ExtResource("3_terreng")
 
+[node name="Kartobjekter" type="Node3D" parent="."]
+script = ExtResource("4_objekter")
+
 [node name="Malekubikk" type="StaticBody3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.5, -5)
 
@@ -57,7 +61,7 @@ mesh = SubResource("Kubikk")
 [node name="Form" type="CollisionShape3D" parent="Malekubikk"]
 shape = SubResource("Kubikkform")
 
-[node name="Spiller" parent="." instance=ExtResource("1_spiller")]
+[node name="Spiller" parent="." groups=["spiller"] instance=ExtResource("1_spiller")]
 
 [node name="Hjelp" type="Label" parent="."]
 offset_left = 16.0

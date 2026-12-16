@@ -31,11 +31,37 @@ func test_kollisjonen_folger_hoydekartet() -> void:
 	await vent_fysikk(2)
 	var terreng: Terreng = hoved.get_node("Terreng")
 	var rom := hoved.get_world_3d().direct_space_state
-	var punkter := [Vector2(0, 0), Vector2(-500.3, 300.7), Vector2(800, -900), Vector2(-1000, 1000), Vector2(123.5, -456.25)]
+	var punkter := [Vector2(0, 200), Vector2(-500.3, 300.7), Vector2(800, -900), Vector2(-1000, 1000), Vector2(123.5, -456.25)]
 	for p in punkter:
 		var sporring := PhysicsRayQueryParameters3D.create(Vector3(p.x, 500, p.y), Vector3(p.x, -500, p.y))
 		var treff := rom.intersect_ray(sporring)
 		sjekk(not treff.is_empty(), "Strålen skal treffe bakken i %s" % p)
 		if not treff.is_empty():
 			sjekk_naer(treff.position.y, terreng.hoyde(p.x, p.y), 0.05, "Kollisjonshøyde i %s" % p)
+	hoved.queue_free()
+
+
+func test_arealtyper_pa_kjente_steder() -> void:
+	var areal := Arealkart.last("res://assets/terreng/nyhus_ar5")
+	sjekk(areal.type_pa(0, 0) == Arealkart.Type.BEBYGD, "Tunet skal være bebygd, fikk %s" % areal.navn_pa(0, 0))
+	sjekk(areal.type_pa(0, 200) == Arealkart.Type.FULLDYRKA, "200 m sør for tunet skal være fulldyrka jord, fikk %s" % areal.navn_pa(0, 200))
+	sjekk(areal.type_pa(-300, 0) == Arealkart.Type.SKOG, "Skogen 300 m vest for tunet, fikk %s" % areal.navn_pa(-300, 0))
+
+
+func test_bygningene_pa_tunet_finnes() -> void:
+	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/terreng/nyhus_objekter.json"))
+	var naer: Array = data.bygninger.filter(func(b): return Vector2(b.x, b.z).length() < 70.0)
+	sjekk(naer.size() >= 4, "Det skal være minst fire bygninger innen 70 m fra tunet, fant %d" % naer.size())
+	for b in naer:
+		sjekk(b.mone >= b.gesims, "Mønet kan ikke være lavere enn gesimsen")
+		sjekk(b.lengde >= b.bredde, "Lengden skal være den lengste siden")
+
+
+func test_underlag_folger_arealtypen() -> void:
+	var hoved: Node3D = load("res://scenes/main.tscn").instantiate()
+	tre.root.add_child(hoved)
+	var terreng: Terreng = hoved.get_node("Terreng")
+	sjekk(terreng.underlag_pa(0, 200) == "jord", "Åkeren sør for tunet skal være jord")
+	sjekk(terreng.underlag_pa(0, 0) == "grus", "Tunet skal være grus")
+	sjekk(hoved.get_node("Spiller").is_in_group("spiller"), "Spilleren skal være i gruppen spiller")
 	hoved.queue_free()

@@ -1,0 +1,20 @@
+{
+  "punkter_per_side": 2049,
+  "byte_ukomprimert": 4198401,
+  "komprimering": "zstd",
+  "format": "uint8 per meter, rader nord til sør",
+  "klasser": [
+    "Fulldyrka jord",
+    "Overflatedyrka jord",
+    "Innmarksbeite",
+    "Skog",
+    "Myr",
+    "Åpen fastmark",
+    "Ferskvann",
+    "Bebygd",
+    "Samferdsel",
+    "Hav"
+  ],
+  "kilde": "NIBIO, Arealressurskart AR5 (WMS-lag Arealtype), hentet 2026-12-16",
+  "lisens": "CC BY 4.0, © NIBIO"
+}

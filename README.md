@@ -17,15 +17,21 @@ Planen med alle faser ligger i [Claude-dokumentet for prosjektet](https://claude
 | Shift | Løp |
 | Mellomrom | Hopp |
 | Esc | Slipp musen |
+| K | Åpne og lukke gårdskontoret |
 
 ## Status
 
 Fase 1: en spiller som går rundt på et flatt testområde med en kube på 1 × 1 × 1 m og en vegg på 4 × 2,4 m for å kjenne på målestokken.
 
+## Gårdsøkonomi
+
+Gården er også en bedrift. Trykk **K** for gårdskontoret, der du planlegger jordene, regner på maskiner og bygg, tar opp lån og ser regnskapet. Se [okonomi/README.md](okonomi/README.md).
+
 ## Mapper
 
 - `scenes/` scener (`main.tscn` er startscenen)
 - `scripts/` spillkode i GDScript
+- `okonomi/` gårdsøkonomien: tall, regnestykker og gårdskontoret
 - `tests/` automatiske tester
 - `arkiv/` den forrige versjonen (nettleserutgave og gammelt Godot-prosjekt), ikke i bruk
 

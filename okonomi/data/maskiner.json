@@ -1,0 +1,12 @@
+{
+  "_om": "Maskiner til salgs. Priser er anslag for 2026 i norske kroner uten mva. levetid_aar brukes til avskrivning, restverdi_andel er verdien igjen etter levetiden. vedlikehold_kr_time og diesel_l_time gjelder når maskinen brukes.",
+  "traktor_ny": {"navn": "Traktor 140 hk, ny", "type": "traktor", "pris": 1950000, "levetid_aar": 12, "restverdi_andel": 0.30, "vedlikehold_kr_time": 110, "diesel_l_time": 14},
+  "traktor_brukt": {"navn": "Traktor 110 hk, 8 år gammel", "type": "traktor", "pris": 690000, "levetid_aar": 8, "restverdi_andel": 0.25, "vedlikehold_kr_time": 160, "diesel_l_time": 12},
+  "plog": {"navn": "Vendeplog, 4 skjær", "type": "plog", "pris": 285000, "levetid_aar": 15, "restverdi_andel": 0.15, "vedlikehold_kr_time": 90, "diesel_l_time": 4},
+  "harv": {"navn": "Slodd og harv, 5 m", "type": "harv", "pris": 260000, "levetid_aar": 15, "restverdi_andel": 0.15, "vedlikehold_kr_time": 60, "diesel_l_time": 2},
+  "saamaskin": {"navn": "Kombisåmaskin, 3 m", "type": "saamaskin", "pris": 460000, "levetid_aar": 15, "restverdi_andel": 0.15, "vedlikehold_kr_time": 70, "diesel_l_time": 1},
+  "sproyte": {"navn": "Åkersprøyte, 18 m", "type": "sproyte", "pris": 360000, "levetid_aar": 15, "restverdi_andel": 0.15, "vedlikehold_kr_time": 50, "diesel_l_time": 1},
+  "skurtresker_ny": {"navn": "Skurtresker 5,4 m, ny", "type": "skurtresker", "pris": 4300000, "levetid_aar": 15, "restverdi_andel": 0.20, "vedlikehold_kr_time": 420, "diesel_l_time": 25},
+  "skurtresker_brukt": {"navn": "Skurtresker 4,5 m, 15 år gammel", "type": "skurtresker", "pris": 950000, "levetid_aar": 8, "restverdi_andel": 0.20, "vedlikehold_kr_time": 650, "diesel_l_time": 22},
+  "korntilhenger": {"navn": "Korntilhenger 14 tonn", "type": "korntilhenger", "pris": 390000, "levetid_aar": 20, "restverdi_andel": 0.20, "vedlikehold_kr_time": 40, "diesel_l_time": 2}
+}

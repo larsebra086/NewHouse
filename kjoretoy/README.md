@@ -27,6 +27,6 @@ Traktor med frontlaster og egen hjulmodell, og en testbane å kjøre på.
 
 ## For andre deler av spillet
 
-- **Underlag:** merk en flate med `set_meta("underlag", "grus")`. Typer: asfalt, grus, gress, jord, gjorme, sno, is (se `skript/underlag.gd`). Umerket regnes som gress.
+- **Underlag:** merk en flate med `set_meta("underlag", "grus")`, eller gi kollideren metaen `terreng` med en node som har `underlag_pa(x, z)`, slik terrenget gjør. Typer: asfalt, grus, gress, jord, gjorme, sno, is (se `skript/underlag.gd`). Umerket regnes som gress.
 - **Last:** en `RigidBody3D` i gruppen `last` regnes som last på gaflene. `scener/pall.tscn` er en pall med valgfri vekt og innhold.
 - **Fører:** spilleren må være i gruppen `spiller` for å kunne gå inn i et kjøretøy.

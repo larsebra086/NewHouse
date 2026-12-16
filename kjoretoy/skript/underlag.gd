@@ -18,7 +18,15 @@ const TYPER := {
 }
 
 
-static func for_objekt(obj: Object) -> String:
+## Finner underlaget der hjulet treffer. Et terreng kan svare per posisjon: har kollideren
+## metaen "terreng", spørres den noden med underlag_pa(x, z).
+static func for_objekt(obj: Object, punkt := Vector3.ZERO) -> String:
+	if obj != null and obj.has_meta("terreng"):
+		var terreng: Object = obj.get_meta("terreng")
+		if terreng != null and terreng.has_method("underlag_pa"):
+			var navn := String(terreng.underlag_pa(punkt.x, punkt.z))
+			if TYPER.has(navn):
+				return navn
 	if obj != null and obj.has_meta("underlag"):
 		var navn := String(obj.get_meta("underlag"))
 		if TYPER.has(navn):

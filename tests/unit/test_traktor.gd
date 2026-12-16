@@ -191,3 +191,25 @@ func _kjor_opp_bakke(traktor: Traktor, x: float, plasser := true) -> float:
 		if start >= 0 and traktor.global_position.y > 5.0:
 			return (steg - start) / 60.0
 	return -1.0
+
+
+class _FalskTerreng:
+	extends RefCounted
+
+	func underlag_pa(x: float, _z: float) -> String:
+		return "asfalt" if x < 0.0 else "gjorme"
+
+
+func test_underlag_kan_hentes_fra_terreng_per_posisjon() -> void:
+	var flate := StaticBody3D.new()
+	flate.set_meta("terreng", _FalskTerreng.new())
+	sjekk(Underlag.for_objekt(flate, Vector3(-5, 0, 0)) == "asfalt", "Terrenget skal gi asfalt ved x < 0")
+	sjekk(Underlag.for_objekt(flate, Vector3(5, 0, 0)) == "gjorme", "Terrenget skal gi gjørme ved x > 0")
+	var merket := StaticBody3D.new()
+	merket.set_meta("underlag", "grus")
+	sjekk(Underlag.for_objekt(merket) == "grus", "Metaen underlag skal fortsatt virke")
+	var umerket := StaticBody3D.new()
+	sjekk(Underlag.for_objekt(umerket) == "gress", "Umerket skal være gress")
+	umerket.free()
+	flate.free()
+	merket.free()

@@ -341,7 +341,7 @@ func _kjor_hjul(delta: float, brems: float) -> void:
 		var v := tilstand.get_velocity_at_local_position(punkt - global_position)
 		var kompresjonsfart := -v.dot(opp)
 		h.last = maxf(0.0, h.stivhet * h.kompresjon + h.demping * kompresjonsfart)
-		h.underlag = Underlag.for_objekt(treff.collider)
+		h.underlag = Underlag.for_objekt(treff.collider, treff.position)
 		h.kontaktpunkt = punkt
 		h.treff = treff
 		if h.drevet:

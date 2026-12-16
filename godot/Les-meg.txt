@@ -1,0 +1,18 @@
+NYHUS 0.5 | Privat tunstudie
+Importer project.godot i Godot 4, og trykk F5. Bruk V for sør, gange og fugleperspektiv. Dra med venstre museknapp. Gå med WASD, løp med Shift og hopp med mellomrom. Trykk F ved kassen rett foran deg, E ved midtporten på det røde bygget med solceller og F for å sette ned kassen inne. R starter på nytt.
+Nettleserutgaven har i tillegg tre lysvalg og projiserte skygger. Godot-versjonen har fast lys og er ikke kjørt i editor.
+Geometri fra tre opplastede bilder. Kårhusets antatte lengde på 22 m tilsvarer 130 bildepunkt. Anslått terreng, forenklede tak, fasader, porter og avstander. Nordbygget har port, de øvrige hovedbyggene har separate interiørscener. Ingen bilder er inkludert. Konstruksjonsprøven 0.1 er separat.
+scene.js er geometrioppskriften. For å regenerere tun.json med Node, kjør node build.cjs fra prosjektmappen.
+
+Terreng basert på to profiler og skyggerelieff fra Kartverket, levert som skjermbilder. Grå kurve lest av manuelt fra nord mot sør og vest mot øst. Krysset er ca. 303 og 459 m fra starten. Avvik mellom snittene er jevnet ut. Lokale tilpasninger ved byggene, kanten øst for tunet, en forhøyning sør for tunet og svake terrengformer på jordene og i skogen er skjønnsmessige. Rutenett 2 m nær tunet og 10 m lenger unna. Rutenettstørrelse angir ikke nøyaktighet. Utenfor profilene er terrenget ekstrapolert. Ikke oppmåling. H og B er bare i nettleserversjonen.
+
+M viser eller skjuler omtrentlige grenser i terrenget. Nettleserversjonen viser også kart og posisjon. Manuelt avtegnet etter brukerens skjermbilde med målestokk 200 m, antatt nullpunkt (421,372). Markeringene har ingen innvirkning på bevegelse eller tillatelser.
+
+Tast 1 sør, 2 øst, 3 vest og 4 nord. Verandaer, trapper, uthus, vinduer og porter er tolket fra skråfoto. Trappen er visuell. Kun midtporten i nordbygget er interaktiv.
+
+NYTT I 0.4
+5 våningshus, 6 kårhus, 7 minilager øst. E ved inngangen eller inne for å gå ut. Q neste etasje, P oversikt. Sett fra deg eventuell kasse først. Rommene er frie forslag. Etasjebytte skjer uten trapp. Østbygget er kun minilager med 20 åpne boder i én etasje. Ingen leiekontrakter eller låser. Godot-prosjektet er ikke kjørt i editor.
+
+G starter gressklipperoppdraget ved boligene. Legg ned eventuell kasse først. C merke, Z høyde, mellomrom klipping, WASD kjøring, V kamera, J automatisk, R ny plen, G avslutt. 143 m² i en avgrenset prøveflate. Klipp til maks 45 mm. Merkenavn brukes for å prøve maskinvalg. Utforming, bredde, hastighet og styring er oppdiktede. Ingen tilknytning til produsentene. Klippingen beholdes i økten.
+
+0.5 | L fra tunet starter traktorturen. J kjører til en fiktiv butikk omtrent 135 m sør for tunet. Velg 1–6 for å kjøpe en pall. Med automatikk lastes den og kjøres tilbake. Manuelt bruker du WASD og mellomrom, E i kjøpssonen, F i sonen med lave gafler, I/K for løft/senk. V kamera, C bytt traktor uten last ved stillstand. R flytter traktoren til tunet. Butikk, priser og maskindata er frie spillvalg. Kjøringen er avgrenset til transportstrekningen. Godot lagrer i økten. Ikke testet i Godot-editor.

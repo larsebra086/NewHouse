@@ -1,0 +1,21 @@
+name: Tester
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  godot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Last ned Godot 4.8
+        run: |
+          curl -sSfL -o godot.zip https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip
+          unzip -q godot.zip
+          mv Godot_v4.8-stable_linux.x86_64 godot
+      - name: Importer prosjektet
+        run: ./godot --headless --path . --import
+      - name: Kjør testene
+        run: ./godot --headless --path . --script res://tests/run_tests.gd

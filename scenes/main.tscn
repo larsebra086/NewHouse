@@ -1,0 +1,88 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="1_spiller"]
+
+[sub_resource type="ProceduralSkyMaterial" id="Himmelmateriale"]
+sky_top_color = Color(0.38, 0.55, 0.78, 1)
+sky_horizon_color = Color(0.78, 0.83, 0.88, 1)
+ground_horizon_color = Color(0.6, 0.62, 0.58, 1)
+
+[sub_resource type="Sky" id="Himmel"]
+sky_material = SubResource("Himmelmateriale")
+
+[sub_resource type="Environment" id="Miljo"]
+background_mode = 2
+sky = SubResource("Himmel")
+ambient_light_source = 3
+tonemap_mode = 2
+ssao_enabled = true
+fog_enabled = true
+fog_light_color = Color(0.75, 0.8, 0.86, 1)
+fog_density = 0.0015
+
+[sub_resource type="StandardMaterial3D" id="Gress"]
+albedo_color = Color(0.33, 0.47, 0.24, 1)
+roughness = 0.95
+
+[sub_resource type="BoxMesh" id="Bakkeflate"]
+material = SubResource("Gress")
+size = Vector3(200, 1, 200)
+
+[sub_resource type="BoxShape3D" id="Bakkeform"]
+size = Vector3(200, 1, 200)
+
+[sub_resource type="StandardMaterial3D" id="Tre"]
+albedo_color = Color(0.72, 0.56, 0.36, 1)
+
+[sub_resource type="BoxMesh" id="Kubikk"]
+material = SubResource("Tre")
+size = Vector3(1, 1, 1)
+
+[sub_resource type="BoxShape3D" id="Kubikkform"]
+size = Vector3(1, 1, 1)
+
+[sub_resource type="BoxMesh" id="Veggflate"]
+size = Vector3(4, 2.4, 0.2)
+
+[node name="Hoved" type="Node3D"]
+
+[node name="Miljo" type="WorldEnvironment" parent="."]
+environment = SubResource("Miljo")
+
+[node name="Sol" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866, -0.354, 0.354, 0, 0.707, 0.707, -0.5, -0.612, 0.612, 0, 20, 0)
+shadow_enabled = true
+directional_shadow_max_distance = 150.0
+
+[node name="Testomrade" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+
+[node name="Flate" type="MeshInstance3D" parent="Testomrade"]
+mesh = SubResource("Bakkeflate")
+
+[node name="Form" type="CollisionShape3D" parent="Testomrade"]
+shape = SubResource("Bakkeform")
+
+[node name="Malekubikk" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.5, -5)
+
+[node name="Flate" type="MeshInstance3D" parent="Malekubikk"]
+mesh = SubResource("Kubikk")
+
+[node name="Form" type="CollisionShape3D" parent="Malekubikk"]
+shape = SubResource("Kubikkform")
+
+[node name="Malevegg" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 1.2, -8)
+mesh = SubResource("Veggflate")
+
+[node name="Spiller" parent="." instance=ExtResource("1_spiller")]
+
+[node name="Hjelp" type="Label" parent="."]
+offset_left = 16.0
+offset_top = 12.0
+offset_right = 520.0
+offset_bottom = 90.0
+text = "NYHUS · fase 1
+Klikk for å styre med musen · WASD gå · Shift løp · Mellomrom hopp · Esc slipp musen
+Kuben er 1 × 1 × 1 m. Veggen er 4 m lang og 2,4 m høy."

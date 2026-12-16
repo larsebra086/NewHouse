@@ -1,35 +1,39 @@
-# NewHouse · Nyhus 0.5
+# Nyhus
 
-Privat gårdssimulator under utvikling. Terreng, grenser og bygninger er omtrentlige. Planløsninger, maskinverdier, priser og butikk er spillforslag.
+Et gårdsspill i Godot 4.8 som foregår på Nyhus gård, Nyhusgutua 56 på Ridabu i Hamar kommune. Målet er realistiske jobber med traktor, anleggsmaskiner og håndverktøy, og bygg som må bygges riktig for å stå.
 
-## Spill
+Planen med alle faser ligger i [Claude-dokumentet for prosjektet](https://claude.ai/artifact/QKx8g2QBKiowbbjaBgJSrM).
 
-Åpne `index.html` i en nettleser med WebGL. Filen fungerer lokalt. For Godot 4 kan du importere `godot/project.godot` og trykke F5.
+## Spille
+
+1. Last ned Godot 4.8, standardutgaven (ikke .NET), fra [godotengine.org](https://godotengine.org/download).
+2. Åpne Godot, velg **Importer** og pek på `project.godot` i denne mappen.
+3. Trykk **F5** for å starte.
 
 | Tast | Funksjon |
 | --- | --- |
-| V | Bytt visning |
-| WASD | Gå eller kjør |
-| 5 / 6 / 7 | Våningshus, kårhus og minilager |
-| M | Eiendomsgrenser |
-| G | Gressklipper |
-| L | Traktor og bygdehandel |
-| C | Bytt maskinmerke ved stillstand uten last |
-| J | Automatikk i kjøretøy |
-| I / K | Hev eller senk frontlasteren |
-| E / F | Åpne butikken ved stopp eller last og loss |
+| Klikk | Styr med musen |
+| W A S D | Gå |
+| Shift | Løp |
+| Mellomrom | Hopp |
+| Esc | Slipp musen |
 
-Prøv L og deretter J. Velg en vare med talltastene når butikken åpner. Traktoren kjører pallen hjem automatisk. Godot-versjonen lagrer kun i økten.
+## Status
 
-## Utvikling
+Fase 1: en spiller som går rundt på et flatt testområde med en kube på 1 × 1 × 1 m og en vegg på 4 × 2,4 m for å kjenne på målestokken.
 
-Nettleserversjonen inneholder egen JavaScript-kode og geometri. Godot bruker `Tun.gd` og `tun.json`. Når du endrer `godot/scene.js`, kjør `node build.cjs` fra godot-mappen og ta med oppdatert JSON. Endringer i nettleserutgaven må samordnes separat.
+## Mapper
 
-Kjør fra prosjektroten med Node.js uten ekstra pakker.
+- `scenes/` scener (`main.tscn` er startscenen)
+- `scripts/` spillkode i GDScript
+- `tests/` automatiske tester
+- `arkiv/` den forrige versjonen (nettleserutgave og gammelt Godot-prosjekt), ikke i bruk
+
+## Tester
 
 ```sh
-node tests/test.cjs
-node tests/manual.cjs
+godot --headless --path . --import
+godot --headless --path . --script res://tests/run_tests.gd
 ```
 
-Testene simulerer nettleseren og sjekker spillogikk. Grafikk, ytelse og Godot må testes separat. Kartgrunnlaget er tolket fra brukerens skjermbilder, blant annet fra Kartverket. Originalfoto, takst og skjermbilder følger ikke med.
+Testene kjører også automatisk på GitHub ved hver endring.

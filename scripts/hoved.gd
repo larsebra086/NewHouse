@@ -6,12 +6,13 @@ extends Node3D
 @onready var status: Label = $Status
 @onready var malekubikk: Node3D = $Malekubikk
 
-const START := Vector2(6, 8) # meter øst og sør for adressepunktet
+const START := Vector2(9, 1) # på tunet foran inngangen til hovedbygningen, meter øst og sør for adressepunktet
 
 
 func _ready() -> void:
 	plasser_pa_bakken(spiller, START, 0.2)
-	plasser_pa_bakken(malekubikk, START + Vector2(3, -5), 0.5)
+	spiller.rotation_degrees.y = Vaaningshus.VRIDNING # ser vestover mot inngangen
+	plasser_pa_bakken(malekubikk, START + Vector2(4, 5), 0.5)
 
 
 func plasser_pa_bakken(node: Node3D, xz: Vector2, over: float) -> void:

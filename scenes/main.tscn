@@ -1,9 +1,13 @@
-[gd_scene load_steps=11 format=3]
+[gd_scene load_steps=15 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="1_spiller"]
 [ext_resource type="Script" path="res://scripts/hoved.gd" id="2_hoved"]
 [ext_resource type="Script" path="res://scripts/terreng/terreng.gd" id="3_terreng"]
 [ext_resource type="Script" path="res://scripts/terreng/kartobjekter.gd" id="4_objekter"]
+[ext_resource type="Script" path="res://scripts/bygg/vaaningshus.gd" id="5_vaaningshus"]
+[ext_resource type="Script" path="res://scripts/bygg/kaarbolig.gd" id="6_kaarbolig"]
+[ext_resource type="Script" path="res://scripts/bygg/laave.gd" id="7_laave"]
+[ext_resource type="Script" path="res://scripts/bygg/redskapshus.gd" id="8_redskapshus"]
 
 [sub_resource type="ProceduralSkyMaterial" id="Himmelmateriale"]
 sky_top_color = Color(0.38, 0.55, 0.78, 1)
@@ -48,6 +52,18 @@ directional_shadow_max_distance = 200.0
 
 [node name="Terreng" type="Node3D" parent="."]
 script = ExtResource("3_terreng")
+
+[node name="Vaaningshus" type="Node3D" parent="."]
+script = ExtResource("5_vaaningshus")
+
+[node name="Kaarbolig" type="Node3D" parent="."]
+script = ExtResource("6_kaarbolig")
+
+[node name="Laave" type="Node3D" parent="."]
+script = ExtResource("7_laave")
+
+[node name="Redskapshus" type="Node3D" parent="."]
+script = ExtResource("8_redskapshus")
 
 [node name="Kartobjekter" type="Node3D" parent="."]
 script = ExtResource("4_objekter")

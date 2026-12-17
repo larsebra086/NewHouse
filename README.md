@@ -22,6 +22,8 @@ Planen med alle faser ligger i [Claude-dokumentet for prosjektet](https://claude
 
 Fase 2: ekte terreng for 2 × 2 km rundt gården fra Kartverkets høydemodell med 1 m oppløsning. Jorder, skog, myr, veier og tun er farget etter NIBIOs arealressurskart AR5. Bygninger med saltak og over 8 000 trær er funnet i Kartverkets overflatemodell, med høyden de har i virkeligheten. Du starter på tunet, og øverst til venstre ser du hvor du er, meter over havet og arealtypen du står på.
 
+De fire byggene på tunet er modellert for hånd etter bilder fra alle sider: hovedbygningen (`scripts/bygg/vaaningshus.gd`), kårboligen mot sør, låven mot nord med tårn, solceller og låvebru, og redskapshuset mot øst. Felles kode ligger i `gardsbygg.gd`, og målene står øverst i hver fil så de kan justeres. Bygningene fra kartdataene fjernes der et eget bygg står.
+
 Fase 1 (ferdig): en spiller som går, løper og hopper.
 
 ## Terrengdata

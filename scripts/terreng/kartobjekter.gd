@@ -20,8 +20,15 @@ var traer: Array = []
 func _ready() -> void:
 	var terreng: Terreng = get_node(terreng_sti)
 	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(datasti))
-	bygninger = data.bygninger
-	traer = data.traer
+	# Bygg som er modellert for hånd (gruppen egne_bygg) erstatter det som er funnet i kartdataene der de står.
+	var egne := get_tree().get_nodes_in_group("egne_bygg")
+	var dekket := func(x: float, z: float) -> bool:
+		for b in egne:
+			if b.dekker(x, z):
+				return true
+		return false
+	bygninger = data.bygninger.filter(func(b): return not dekket.call(b.x, b.z))
+	traer = data.traer.filter(func(t): return not dekket.call(t[0], t[1]))
 	for b in bygninger:
 		add_child(lag_bygning(b, terreng))
 	_lag_traer(terreng)

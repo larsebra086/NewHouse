@@ -123,6 +123,16 @@ func _vestfasade() -> void:
 	# Sidetrapper ved hver ende.
 	for s in [-1.0, 1.0]:
 		_trapp(f, s * (halv - 0.65), dybde - 1.3, 1.2, 0.0)
+	# Rund steinlagt plass nedenfor hovedtrappen, slik flyfotoene viser.
+	var r := 2.8
+	var plass_d := foran + 1.2 + r
+	var plass: Vector3 = (fasader[f].midt as Vector3) + (fasader[f].ut as Vector3) * plass_d
+	var skive := CylinderMesh.new()
+	skive.top_radius = r
+	skive.bottom_radius = r
+	skive.height = 0.5
+	skive.radial_segments = 24
+	_b._st(_mur).append_from(skive, 0, Transform3D(Basis(), plass + Vector3.UP * (_bakke(plass) - 0.2)))
 
 
 ## Gavlene: to vinduer i hver etasje og ett loftsvindu.

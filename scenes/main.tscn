@@ -9,6 +9,8 @@
 [ext_resource type="Script" path="res://scripts/bygg/laave.gd" id="7_laave"]
 [ext_resource type="Script" path="res://scripts/bygg/redskapshus.gd" id="8_redskapshus"]
 [ext_resource type="Script" path="res://scripts/miljo/sol.gd" id="9_sol"]
+[ext_resource type="Script" path="res://scripts/bygg/uthus.gd" id="11_uthus"]
+[ext_resource type="Script" path="res://scripts/bygg/tunet.gd" id="12_tunet"]
 [ext_resource type="Script" path="res://scripts/utvikling/alternativer.gd" id="10_alternativer"]
 
 [sub_resource type="ProceduralSkyMaterial" id="Himmelmateriale"]
@@ -70,6 +72,12 @@ script = ExtResource("7_laave")
 
 [node name="Redskapshus" type="Node3D" parent="."]
 script = ExtResource("8_redskapshus")
+
+[node name="Uthus" type="Node3D" parent="."]
+script = ExtResource("11_uthus")
+
+[node name="Tunet" type="Node3D" parent="."]
+script = ExtResource("12_tunet")
 
 [node name="Alternativer" type="Node3D" parent="."]
 script = ExtResource("10_alternativer")

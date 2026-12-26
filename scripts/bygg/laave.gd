@@ -1,5 +1,5 @@
 ## Låven nord på tunet, modellert etter Lars' bilder fra vest, sør og øst.
-## Lang og rød med stående panel, hvite hjørner og vindskier, saltak med solceller mot sør
+## Lang og rød med stående panel, hvite hjørner og vindskier, saltak med solceller over det meste av takflaten mot sør
 ## og et tårn med spir og værhane mot vestenden. Låvebru med steinmur opp til porten i østgavlen.
 ## Lokal X peker mot øst og Z mot sør, så "x-" er vestgavlen og "z+" er sørsiden.
 class_name Laave
@@ -143,13 +143,24 @@ func _taarn() -> void:
 	_b.boks(_lykt, Vector3(0.12, 0.25, 0.02), Transform3D(Basis(), p + Vector3(0.2, bunn + h + 3.1, 0)))
 
 
-## Solcellepaneler på sørsiden av taket, vestre halvdel.
+## Solcellepaneler på takflaten mot tunet (sør), slik flyfotoene viser: fire rader over omtrent to tredjedeler
+## av lengden fra tårnet og østover. Et grått takoppbygg står på mønet like øst for tårnet.
+const SOL_KOLONNER := 18
+const SOL_RADER := 4
+const OPPBYGG_X := 8.0 # meter fra vestgavlen
+
+
 func _solceller() -> void:
 	var helning := atan2(mone - gesims, bredde / 2)
 	var basis := Basis.IDENTITY.rotated(Vector3.RIGHT, helning)
-	for rad in 2:
-		for kol in 9:
-			var x := -lengde / 2 + 4.5 + kol * 1.15
-			var z := 1.2 + rad * 1.85
+	var oppbygg_x := -lengde / 2 + OPPBYGG_X
+	for rad in SOL_RADER:
+		for kol in SOL_KOLONNER:
+			var x := -lengde / 2 + 4.2 + kol * 1.15
+			var z := 0.9 + rad * 1.4
+			if rad == SOL_RADER - 1 and absf(x - oppbygg_x) < 1.6:
+				continue
 			var y := _takhoyde(z) + 0.2
 			_b.boks(_solcelle, Vector3(1.08, 0.04, 1.75), Transform3D(basis, Vector3(x, y, z)))
+	var oppbygg := _mat(Color(0.55, 0.56, 0.56))
+	_b.boks(oppbygg, Vector3(2.2, 1.3, 2.4), Transform3D(Basis(), Vector3(oppbygg_x, mone + 0.3, 0)))

@@ -30,7 +30,7 @@ Tvillingen skal vise hvordan tunet kan utvikles. Sola står der den står på Ri
 Nye bygg og endringer beskrives i `data/alternativer.json`. Hvert alternativ har en liste med tiltak:
 
 - `nytt_bygg`: senter (meter øst og sør for adressepunktet), vridning, lengde, bredde, gesims- og mønehøyde, farge og porter, dører og vinduer per fasade (`x+`, `x-`, `z+`, `z-`).
-- `riv`: skjuler et av dagens bygg (`Vaaningshus`, `Kaarbolig`, `Laave`, `Redskapshus`) når alternativet er på.
+- `riv`: skjuler et av dagens bygg (`Vaaningshus`, `Kaarbolig`, `Laave`, `Redskapshus`, `Uthus`) når alternativet er på.
 
 Alternativene er av når programmet starter, og slås av og på med tallene 1–9. Panelet øverst til høyre viser hvilke som er på og hvor mye nytt bebygd areal de gir. Maskinhallen som ligger der nå, er et oppdiktet eksempel og merket med EKSEMPEL.
 

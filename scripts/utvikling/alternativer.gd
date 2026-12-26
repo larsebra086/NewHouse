@@ -71,7 +71,7 @@ func _vis() -> void:
 			n.visible = synlig
 			n.process_mode = Node.PROCESS_MODE_INHERIT if synlig else Node.PROCESS_MODE_DISABLED
 	var revne := revne_bygg()
-	for navn in ["Vaaningshus", "Kaarbolig", "Laave", "Redskapshus"]:
+	for navn in ["Vaaningshus", "Kaarbolig", "Laave", "Redskapshus", "Uthus"]:
 		var bygg := get_parent().get_node_or_null(navn)
 		if bygg:
 			var vis := not revne.has(navn)

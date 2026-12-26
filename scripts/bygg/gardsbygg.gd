@@ -120,7 +120,7 @@ func _lag_materialer() -> void:
 	_pipe = _mat(Color(0.16, 0.16, 0.17))
 	_dor = _mat(Color(0.10, 0.17, 0.30))
 	_lykt = _mat(Color(0.08, 0.08, 0.08))
-	_tre_gronn = _mat(Color(0.10, 0.19, 0.12))
+	_tre_gronn = _mat(Color(0.07, 0.15, 0.06))
 
 
 func _mat(farge: Color) -> StandardMaterial3D:
@@ -328,11 +328,17 @@ func _luftelem(fasade: String, u: float, y: float, b := 0.55, h := 0.8) -> void:
 
 ## Hekk: en grønn, kantet boks fra a til b (lokale XZ-punkter) på bakken.
 func _hekk(a: Vector2, b: Vector2, hoyde := 1.2, tykk := 0.8) -> void:
-	var midt := (a + b) / 2
+	# Deles i biter på inntil 2,5 m så hekken følger terrenget.
+	var biter := maxi(1, ceili(a.distance_to(b) / 2.5))
 	var langs := Vector3(b.x - a.x, 0, b.y - a.y).normalized()
-	var bunn := _bakke(Vector3(midt.x, 0, midt.y))
 	var basis := Basis(langs, Vector3.UP, langs.cross(Vector3.UP))
-	_b.boks(_tre_gronn, Vector3(a.distance_to(b), hoyde, tykk), Transform3D(basis, Vector3(midt.x, bunn + hoyde / 2, midt.y)))
+	for i in biter:
+		var p0 := a.lerp(b, float(i) / biter)
+		var p1 := a.lerp(b, float(i + 1) / biter)
+		var midt := (p0 + p1) / 2
+		var bunn := minf(_bakke(Vector3(p0.x, 0, p0.y)), _bakke(Vector3(p1.x, 0, p1.y)))
+		var h := hoyde * (0.92 + 0.08 * sin(float(i) * 2.3))
+		_b.boks(_tre_gronn, Vector3(p0.distance_to(p1) + 0.05, h + 0.2, tykk), Transform3D(basis, Vector3(midt.x, bunn - 0.2 + (h + 0.2) / 2, midt.y)))
 
 
 ## Tekst på en fasade, for eksempel husnummer eller portnummer.

@@ -23,7 +23,7 @@ func _init() -> void:
 	murfarge = Color(0.86, 0.86, 0.84)
 	takfarge = Color(0.24, 0.24, 0.26)
 	_sett_rodt()
-	dekkmargin = [12.0, 2.5, 3.0, 2.0]
+	dekkmargin = [12.0, 2.5, 3.0, 4.0]
 
 
 func _detaljer() -> void:
@@ -39,6 +39,7 @@ func _detaljer() -> void:
 	_sorside()
 	_ostgavl()
 	_taarn()
+	_bod()
 	_solceller()
 
 
@@ -164,3 +165,22 @@ func _solceller() -> void:
 			_b.boks(_solcelle, Vector3(1.08, 0.04, 1.75), Transform3D(basis, Vector3(x, y, z)))
 	var oppbygg := _mat(Color(0.55, 0.56, 0.56))
 	_b.boks(oppbygg, Vector3(2.2, 1.3, 2.4), Transform3D(Basis(), Vector3(oppbygg_x, mone + 0.3, 0)))
+
+
+## Lite rødt uthus like nord for vestenden av låven, slik flyfotoene viser. Mål anslått.
+func _bod() -> void:
+	var b := Vector2(3.0, 2.6)
+	var gesims_b := 2.2
+	var mone_b := 3.0
+	var midt := Vector3(-lengde / 2 + 2.5, 0, -bredde / 2 - 1.2 - b.y / 2)
+	var bunn := _bakke(midt)
+	_b.boks(_panel, Vector3(b.x, gesims_b - bunn, b.y), Transform3D(Basis(), midt + Vector3.UP * (bunn + gesims_b) / 2))
+	_kolliderer(Vector3(b.x, gesims_b - bunn, b.y), Transform3D(Basis(), midt + Vector3.UP * (bunn + gesims_b) / 2))
+	for side in [-1.0, 1.0]:
+		var a: Vector3 = midt + Vector3(-b.x / 2 - 0.2, gesims_b - 0.05, side * (b.y / 2 + 0.2))
+		var c: Vector3 = midt + Vector3(-b.x / 2 - 0.2, mone_b, 0)
+		_b.firkant(_tak, a, a + Vector3(b.x + 0.4, 0, 0), c + Vector3(b.x + 0.4, 0, 0), c, Vector3.UP)
+	for ende in [-1.0, 1.0]:
+		var x: float = midt.x + ende * b.x / 2
+		_b.trekant(_panel, Vector3(x, gesims_b, midt.z - b.y / 2), Vector3(x, mone_b, midt.z), Vector3(x, gesims_b, midt.z + b.y / 2), Vector3(ende, 0, 0))
+	_b.boks(_hvit, Vector3(0.9, 1.9, 0.06), Transform3D(Basis(), midt + Vector3(0, bunn + 0.95, -b.y / 2 - 0.03)))

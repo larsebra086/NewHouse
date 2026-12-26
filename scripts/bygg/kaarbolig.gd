@@ -175,3 +175,9 @@ func _hage() -> void:
 	# Hekker langs gangen fra inngangspartiet mot sør.
 	for s in [-1.0, 1.0]:
 		_hekk(Vector2(s * 1.7, bredde / 2 + 4.0), Vector2(s * 1.7, bredde / 2 + 10.0), 1.2, 0.8)
+	# Hekk rundt plenen sør og øst for huset, slik flyfotoene viser, med åpning der gangen går gjennom.
+	var sor := bredde / 2 + 10.0
+	var ost := lengde / 2 + 3.0
+	_hekk(Vector2(-lengde / 2, sor), Vector2(-1.7, sor), 1.3, 0.8)
+	_hekk(Vector2(1.7, sor), Vector2(ost, sor), 1.3, 0.8)
+	_hekk(Vector2(ost, -bredde / 2), Vector2(ost, sor), 1.3, 0.8)

@@ -1,5 +1,5 @@
 ## Hovedbygningen på Nyhus, modellert etter Lars' bilder fra fire sider og Kartverkets overflatemodell.
-## Hvitt trehus med stående panel, to fulle etasjer og loft, saltak med mørk takstein og tre piper.
+## Hvitt trehus med stående panel, to fulle etasjer og loft, saltak med mørk takstein og to piper.
 ## Inngangsparti med blå dobbeltdør og balkong mot øst, stor terrasse med trapper mot vest.
 ## Lokal X peker mot nord og Z mot øst, så "x+" er nordgavlen og "z+" er østfasaden.
 class_name Vaaningshus
@@ -39,10 +39,10 @@ func _bygg() -> void:
 
 
 func _piper() -> void:
-	# Tre piper: midt på mønet, ved nordgavlen på vestsiden og en mindre mot sør på østsiden.
+	# To piper, slik bildene fra øst og vest viser: midt på mønet og ved nordgavlen på vestsiden.
+	# Flyfotoet fra vest viser også mønet nord–sør.
 	_pipe_her(Vector3(0.6, 0, 0), Vector2(0.7, 0.9), mone + 1.0)
 	_pipe_her(Vector3(lengde / 2 - 0.7, 0, -2.6), Vector2(0.9, 0.9), mone + 0.6)
-	_pipe_her(Vector3(-4.5, 0, 1.6), Vector2(0.6, 0.6), mone + 0.5)
 
 
 

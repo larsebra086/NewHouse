@@ -17,6 +17,22 @@ Planen med alle faser ligger i [Claude-dokumentet for prosjektet](https://claude
 | Shift | Løp |
 | Mellomrom | Hopp |
 | Esc | Slipp musen |
+| O | Oversikt fra lufta av/på (Q/E snur, R/F opp/ned) |
+| T / G | Klokka en time fram / tilbake |
+| Y / H | Datoen en uke fram / tilbake |
+| 1–9 | Slå utviklingsalternativ av/på |
+| Tab | Vis gården slik den er i dag |
+
+## Digital tvilling
+
+Tvillingen skal vise hvordan tunet kan utvikles. Sola står der den står på Ridabu for valgt dato og klokkeslett (NOAAs solformler, sommertid regnet med), så skygger fra nye bygg kan vurderes gjennom dagen og året. Jorder og plen skifter med årstiden, fra pløyd jord om våren og modent korn i august til snø fra desember til mars.
+
+Nye bygg og endringer beskrives i `data/alternativer.json`. Hvert alternativ har en liste med tiltak:
+
+- `nytt_bygg`: senter (meter øst og sør for adressepunktet), vridning, lengde, bredde, gesims- og mønehøyde, farge og porter, dører og vinduer per fasade (`x+`, `x-`, `z+`, `z-`).
+- `riv`: skjuler et av dagens bygg (`Vaaningshus`, `Kaarbolig`, `Laave`, `Redskapshus`) når alternativet er på.
+
+Alternativene er av når programmet starter, og slås av og på med tallene 1–9. Panelet øverst til høyre viser hvilke som er på og hvor mye nytt bebygd areal de gir. Maskinhallen som ligger der nå, er et oppdiktet eksempel og merket med EKSEMPEL.
 
 ## Status
 

@@ -1,0 +1,32 @@
+{
+  "om": "Utviklingsalternativer for Nyhus. Hvert alternativ kan slås av og på i spillet. Koordinater er meter øst (x) og sør (z) for adressepunktet Nyhusgutua 56. Vridning i grader: 0 betyr at lengden går øst–vest, 90 at den går nord–sør. Dagens bygg heter Vaaningshus, Kaarbolig, Laave og Redskapshus.",
+  "alternativer": [
+    {
+      "navn": "Eksempel: maskinhall nord for låven",
+      "eksempel": true,
+      "beskrivelse": "Et oppdiktet eksempel som viser hvordan et alternativ ser ut. Erstatt det med egne bygg.",
+      "tiltak": [
+        {
+          "type": "nytt_bygg",
+          "navn": "Maskinhall",
+          "senter": [58.0, -28.0],
+          "vridning": -16.7,
+          "lengde": 24.0,
+          "bredde": 12.0,
+          "gesims": 5.0,
+          "mone": 7.2,
+          "farge": "rod",
+          "porter": [
+            {"side": "z+", "u": -6.0, "b": 4.5, "h": 4.2},
+            {"side": "z+", "u": 1.0, "b": 4.5, "h": 4.2}
+          ],
+          "dorer": [{"side": "z+", "u": 7.0}],
+          "vinduer": [
+            {"side": "x-", "u": -2.5, "y": 2.0, "b": 1.2, "h": 0.8},
+            {"side": "x-", "u": 2.5, "y": 2.0, "b": 1.2, "h": 0.8}
+          ]
+        }
+      ]
+    }
+  ]
+}

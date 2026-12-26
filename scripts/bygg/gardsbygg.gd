@@ -25,6 +25,8 @@ var murfarge := Color(0.55, 0.55, 0.53)
 var murhoyde_min := 0.6 # synlig grunnmur der terrenget ligger høyest
 ## Hvor langt utenfor veggene bygget dekker kartdata som skal fjernes (x+, x-, z+, z-).
 var dekkmargin := [2.0, 2.0, 2.0, 2.0]
+## Sant for bygg som står på gården i dag: da fjernes kartbygninger og trær der bygget står.
+var fjern_kartdata := true
 
 var gulv_hoyde := 0.0 # i spillverdenen
 var _b := Modellbygger.new()
@@ -43,7 +45,8 @@ var fasader := {}
 
 
 func _ready() -> void:
-	add_to_group("egne_bygg")
+	if fjern_kartdata:
+		add_to_group("egne_bygg")
 	_terreng = get_node(terreng_sti)
 	fasader = {
 		"x+": {"midt": Vector3(lengde / 2, 0, 0), "hoyre": Vector3(0, 0, -1), "ut": Vector3(1, 0, 0), "bredde": bredde},

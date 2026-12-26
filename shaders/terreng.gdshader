@@ -5,6 +5,7 @@ uniform sampler2D hoydekart : filter_linear, repeat_disable;
 uniform sampler2D arealkart : filter_nearest, repeat_disable;
 uniform float punkter_per_side = 2049.0;
 uniform float avstand = 1.0;
+uniform float dag = 200.0; // dag i året, styrer årstiden
 
 varying vec3 verdens_pos;
 
@@ -28,22 +29,58 @@ float stoy(vec2 p) {
 	return mix(mix(tilfeldig(i), tilfeldig(i + vec2(1.0, 0.0)), u.x), mix(tilfeldig(i + vec2(0.0, 1.0)), tilfeldig(i + vec2(1.0, 1.0)), u.x), u.y);
 }
 
+// Hvor mye av året som er gått mellom to dager, 0 før og 1 etter.
+float mellom(float fra, float til) {
+	return smoothstep(fra, til, dag);
+}
+
+// Åker gjennom året: pløyd jord om våren, grønn spire, gult korn, stubb og pløying igjen om høsten.
+vec3 aker(vec2 p, float v, float fin) {
+	float rad = 0.5 + 0.5 * sin(dot(p, vec2(0.96, 0.28)) * 5.2);
+	vec3 jord = mix(vec3(0.17, 0.12, 0.08), vec3(0.23, 0.17, 0.11), v);
+	vec3 gronn = mix(vec3(0.09, 0.17, 0.04), vec3(0.14, 0.22, 0.06), v);
+	vec3 moden = mix(vec3(0.42, 0.33, 0.14), vec3(0.50, 0.40, 0.19), v);
+	vec3 stubb = mix(vec3(0.36, 0.30, 0.18), vec3(0.44, 0.37, 0.23), v);
+	vec3 f = jord;
+	f = mix(f, gronn, mellom(130.0, 165.0) * (0.85 + 0.15 * rad));
+	f = mix(f, moden, mellom(200.0, 230.0));
+	f = mix(f, stubb, mellom(240.0, 250.0));
+	f = mix(f, jord, mellom(285.0, 305.0));
+	return f * (0.95 + rad * 0.05 + fin * 0.06);
+}
+
+// Gress som gulner utenfor vekstsesongen.
+vec3 gress(vec2 p, float v, float fin) {
+	vec3 sommer = mix(vec3(0.10, 0.17, 0.05), vec3(0.17, 0.22, 0.07), v);
+	vec3 vissent = mix(vec3(0.25, 0.22, 0.12), vec3(0.32, 0.28, 0.16), v);
+	float vekst = mellom(125.0, 150.0) * (1.0 - mellom(275.0, 305.0));
+	return mix(vissent, sommer, vekst) * (0.88 + fin * 0.18);
+}
+
+// Flere lag støy: store flekker, mellomstore tuer og fin tekstur.
+float lag(vec2 p) {
+	return stoy(p * 0.02) * 0.45 + stoy(p * 0.11) * 0.3 + stoy(p * 0.6) * 0.15 + stoy(p * 3.1) * 0.1;
+}
+
 // Farge for én arealtype. p er posisjon i meter for variasjon.
 vec3 typefarge(int t, vec2 p) {
-	float v = stoy(p * 0.08) * 0.6 + stoy(p * 0.7) * 0.4;
-	if (t == 0 || t == 1) {
-		// Dyrket mark: korn i striper etter såmaskinen.
-		float stripe = 0.5 + 0.5 * sin(p.x * 2.2 + p.y * 0.4);
-		return mix(vec3(0.30, 0.38, 0.14), vec3(0.42, 0.44, 0.18), v * 0.7 + stripe * 0.15);
+	float v = lag(p);
+	float fin = stoy(p * 7.3);
+	if (t == 0 || t == 1) return aker(p, v, fin);
+	if (t == 2) return gress(p, v, fin) * 1.08;
+	if (t == 3) return mix(vec3(0.05, 0.08, 0.035), vec3(0.10, 0.11, 0.06), v) * (0.85 + fin * 0.2);
+	if (t == 4) return mix(vec3(0.24, 0.20, 0.11), vec3(0.16, 0.18, 0.09), v);
+	if (t == 5) return mix(vec3(0.22, 0.21, 0.17), vec3(0.16, 0.18, 0.11), v);
+	if (t == 6 || t == 9) return vec3(0.04, 0.07, 0.09);
+	if (t == 7) {
+		// Tun: grus med enkeltstein og spor, plen der det er lite kjøring.
+		vec3 grus = mix(vec3(0.25, 0.23, 0.20), vec3(0.34, 0.32, 0.28), fin) * (0.9 + stoy(p * 0.4) * 0.15);
+		grus *= 0.85 + 0.15 * step(0.25, stoy(p * 19.0));
+		float andel = smoothstep(0.45, 0.62, stoy(p * 0.06) * 0.75 + stoy(p * 0.4) * 0.25);
+		return mix(gress(p, v, fin), grus, andel);
 	}
-	if (t == 2) return mix(vec3(0.24, 0.36, 0.14), vec3(0.32, 0.40, 0.17), v);
-	if (t == 3) return mix(vec3(0.13, 0.17, 0.09), vec3(0.20, 0.22, 0.12), v);
-	if (t == 4) return mix(vec3(0.38, 0.35, 0.22), vec3(0.30, 0.33, 0.18), v);
-	if (t == 5) return mix(vec3(0.38, 0.38, 0.32), vec3(0.30, 0.34, 0.22), v);
-	if (t == 6 || t == 9) return vec3(0.10, 0.18, 0.22);
-	if (t == 7) return mix(vec3(0.22, 0.36, 0.13), vec3(0.42, 0.39, 0.33), smoothstep(0.55, 0.75, stoy(p * 0.15)));
-	if (t == 8) return mix(vec3(0.22, 0.22, 0.23), vec3(0.27, 0.27, 0.28), v);
-	return vec3(0.3, 0.4, 0.2);
+	if (t == 8) return mix(vec3(0.09, 0.09, 0.10), vec3(0.13, 0.13, 0.14), v) * (0.93 + fin * 0.1);
+	return vec3(0.15, 0.2, 0.1);
 }
 
 int type_i(vec2 rute) {
@@ -78,7 +115,15 @@ void fragment() {
 	vec3 farge = mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
 
 	float helning = 1.0 - n.y;
-	farge = mix(farge, vec3(0.33, 0.26, 0.17), smoothstep(0.25, 0.5, helning));
+	farge = mix(farge, vec3(0.20, 0.15, 0.10), smoothstep(0.25, 0.5, helning));
+	// Litt mørkere i forsenkninger der fukt samler seg.
+	float rundt = (hoyde(p + vec2(6.0, 0.0)) + hoyde(p - vec2(6.0, 0.0)) + hoyde(p + vec2(0.0, 6.0)) + hoyde(p - vec2(0.0, 6.0))) * 0.25;
+	farge *= 1.0 - clamp((rundt - hoyde(p)) * 0.25, 0.0, 0.15);
+	// Snø fra desember til mars, først i flate partier og sist i bratte.
+	float sno = max(1.0 - smoothstep(75.0, 105.0, dag), smoothstep(325.0, 345.0, dag));
+	sno *= (1.0 - smoothstep(0.3, 0.55, helning)) * (0.85 + stoy(p * 0.3) * 0.15);
+	farge = mix(farge, vec3(0.80, 0.82, 0.86), sno);
 	ALBEDO = farge;
-	ROUGHNESS = 0.95;
+	ROUGHNESS = mix(0.92, 0.6, sno);
+	SPECULAR = 0.2;
 }

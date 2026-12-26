@@ -8,6 +8,8 @@
 [ext_resource type="Script" path="res://scripts/bygg/kaarbolig.gd" id="6_kaarbolig"]
 [ext_resource type="Script" path="res://scripts/bygg/laave.gd" id="7_laave"]
 [ext_resource type="Script" path="res://scripts/bygg/redskapshus.gd" id="8_redskapshus"]
+[ext_resource type="Script" path="res://scripts/miljo/sol.gd" id="9_sol"]
+[ext_resource type="Script" path="res://scripts/utvikling/alternativer.gd" id="10_alternativer"]
 
 [sub_resource type="ProceduralSkyMaterial" id="Himmelmateriale"]
 sky_top_color = Color(0.38, 0.55, 0.78, 1)
@@ -48,7 +50,11 @@ environment = SubResource("Miljo")
 [node name="Sol" type="DirectionalLight3D" parent="."]
 transform = Transform3D(0.866, -0.354, 0.354, 0, 0.707, 0.707, -0.5, -0.612, 0.612, 0, 20, 0)
 shadow_enabled = true
-directional_shadow_max_distance = 200.0
+directional_shadow_max_distance = 250.0
+shadow_blur = 1.5
+
+[node name="Solstyring" type="Node" parent="."]
+script = ExtResource("9_sol")
 
 [node name="Terreng" type="Node3D" parent="."]
 script = ExtResource("3_terreng")
@@ -64,6 +70,9 @@ script = ExtResource("7_laave")
 
 [node name="Redskapshus" type="Node3D" parent="."]
 script = ExtResource("8_redskapshus")
+
+[node name="Alternativer" type="Node3D" parent="."]
+script = ExtResource("10_alternativer")
 
 [node name="Kartobjekter" type="Node3D" parent="."]
 script = ExtResource("4_objekter")
@@ -83,13 +92,27 @@ shape = SubResource("Kubikkform")
 offset_left = 16.0
 offset_top = 12.0
 offset_right = 520.0
-offset_bottom = 90.0
+offset_bottom = 110.0
 text = "NYHUS · Nyhusgutua 56, Ridabu
 Klikk for å styre med musen · WASD gå · Shift løp · Mellomrom hopp · Esc slipp musen
-Terreng fra Kartverkets høydemodell, 2 × 2 km. Kuben er 1 × 1 × 1 m."
+O oversikt fra lufta (Q/E snur, R/F høyde) · T/G klokkeslett · Y/H dato
+1–9 slår alternativer av/på · Tab viser gården i dag"
 
 [node name="Status" type="Label" parent="."]
 offset_left = 16.0
-offset_top = 96.0
-offset_right = 520.0
-offset_bottom = 120.0
+offset_top = 116.0
+offset_right = 900.0
+offset_bottom = 140.0
+
+[node name="Utvikling" type="Label" parent="."]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -460.0
+offset_top = 12.0
+offset_right = -16.0
+offset_bottom = 300.0
+horizontal_alignment = 2
+
+[node name="Oversikt" type="Camera3D" parent="."]
+far = 6000.0

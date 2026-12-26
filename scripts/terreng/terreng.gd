@@ -9,6 +9,7 @@ extends Node3D
 
 var kart: Hoydekart
 var areal: Arealkart
+var materiale: ShaderMaterial
 
 const SKYGGER := preload("res://shaders/terreng.gdshader")
 
@@ -38,6 +39,12 @@ func underlag_pa(x: float, z: float) -> String:
 	return "gress"
 
 
+## Setter årstiden for fargene på mark og jorder: dag i året, 1 til 365.
+func sett_dag(dag: int) -> void:
+	if materiale:
+		materiale.set_shader_parameter("dag", float(dag))
+
+
 func _lag_kollisjon() -> void:
 	var kropp := StaticBody3D.new()
 	kropp.name = "Kollisjon"
@@ -56,7 +63,7 @@ func _lag_kollisjon() -> void:
 
 func _lag_ruter() -> void:
 	var tekstur := ImageTexture.create_from_image(kart.som_bilde())
-	var materiale := ShaderMaterial.new()
+	materiale = ShaderMaterial.new()
 	materiale.shader = SKYGGER
 	materiale.set_shader_parameter("hoydekart", tekstur)
 	materiale.set_shader_parameter("arealkart", ImageTexture.create_from_image(areal.som_bilde()))

@@ -11,6 +11,7 @@
 [ext_resource type="Script" path="res://scripts/miljo/sol.gd" id="9_sol"]
 [ext_resource type="Script" path="res://scripts/bygg/uthus.gd" id="11_uthus"]
 [ext_resource type="Script" path="res://scripts/bygg/tunet.gd" id="12_tunet"]
+[ext_resource type="Script" path="res://scripts/utvikling/terrengredigering.gd" id="13_terrengredigering"]
 [ext_resource type="Script" path="res://scripts/utvikling/alternativer.gd" id="10_alternativer"]
 
 [sub_resource type="ProceduralSkyMaterial" id="Himmelmateriale"]
@@ -104,7 +105,7 @@ offset_bottom = 110.0
 text = "NYHUS · Nyhusgutua 56, Ridabu
 Klikk for å styre med musen · WASD gå · Shift løp · Mellomrom hopp · Esc slipp musen
 O oversikt fra lufta (Q/E snur, R/F høyde) · T/G klokkeslett · Y/H dato
-1–9 slår alternativer av/på · Tab viser gården i dag"
+1–9 slår alternativer av/på · Tab viser gården i dag · M terrengmodus"
 
 [node name="Status" type="Label" parent="."]
 offset_left = 16.0
@@ -124,3 +125,6 @@ horizontal_alignment = 2
 
 [node name="Oversikt" type="Camera3D" parent="."]
 far = 6000.0
+
+[node name="Terrengredigering" type="Node" parent="."]
+script = ExtResource("13_terrengredigering")

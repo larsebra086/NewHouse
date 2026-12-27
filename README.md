@@ -22,6 +22,7 @@ Planen med alle faser ligger i [Claude-dokumentet for prosjektet](https://claude
 | Y / H | Datoen en uke fram / tilbake |
 | 1–9 | Slå utviklingsalternativ av/på |
 | Tab | Vis gården slik den er i dag |
+| M | Terrengmodus av/på |
 
 ## Digital tvilling
 
@@ -33,6 +34,24 @@ Nye bygg og endringer beskrives i `data/alternativer.json`. Hvert alternativ har
 - `riv`: skjuler et av dagens bygg (`Vaaningshus`, `Kaarbolig`, `Laave`, `Redskapshus`, `Uthus`) når alternativet er på.
 
 Alternativene er av når programmet starter, og slås av og på med tallene 1–9. Panelet øverst til høyre viser hvilke som er på og hvor mye nytt bebygd areal de gir. Maskinhallen som ligger der nå, er et oppdiktet eksempel og merket med EKSEMPEL.
+
+### Terrengmodus
+
+Trykk **M** for å se terrenget ovenfra og endre det med en rund pensel. Venstreklikk og dra for å bruke verktøyet.
+
+| Tast | Funksjon |
+| --- | --- |
+| 1 / 2 | Heve / senke |
+| 3 | Jevne ut til høyden der du startet strøket |
+| 4 | Glatte ut ujevnheter |
+| 5–8 | Male plen, grus, asfalt eller åker |
+| 9 | Male tilbake til slik kartet har det |
+| Hjul / Shift+hjul | Penselstørrelse / styrke |
+| WASD, Q/E, R/F | Flytte, snu og heve kameraet |
+| Ctrl+Z (Cmd+Z) | Angre siste strøk |
+| Backspace to ganger | Slette hele terrengplanen |
+
+Endringene er en plan oppå dagens terreng, som aldri endres. Planen dekker 512 × 512 m rundt tunet med 1 m oppløsning og lagres etter hvert strøk i `data/terrengplan.plan`. Tab viser dagens terreng uten planen. Kollisjonen og underlaget for kjøretøy følger planen.
 
 ## Status
 

@@ -10,6 +10,16 @@ extends Node3D
 var kart: Hoydekart
 var areal: Arealkart
 var materiale: ShaderMaterial
+## Planlagte endringer i terrenget. Dagens terreng i kart endres aldri.
+var plan := TerrengPlan.new()
+## Når false vises terrenget slik det er i dag, uten planen.
+var vis_plan := true:
+	set(v):
+		vis_plan = v
+		if materiale:
+			materiale.set_shader_parameter("bruk_plan", v)
+		oppdater_kollisjon()
+var _kollisjonsform: HeightMapShape3D
 
 const SKYGGER := preload("res://shaders/terreng.gdshader")
 
@@ -21,13 +31,24 @@ func _ready() -> void:
 	_lag_ruter()
 
 
+## Høyden i spillverdenen, med planlagte endringer når de vises.
 func hoyde(x: float, z: float) -> float:
+	return kart.hoyde(x, z) + (plan.endring(x, z) if vis_plan else 0.0)
+
+
+## Høyden slik terrenget er i dag, uten planen.
+func dagens_hoyde(x: float, z: float) -> float:
 	return kart.hoyde(x, z)
 
 
 ## Underlaget på posisjon (x, z), slik kjøretøyene bruker det: asfalt, grus, gress, jord eller gjorme.
 func underlag_pa(x: float, z: float) -> String:
-	match areal.type_pa(x, z):
+	var type := areal.type_pa(x, z)
+	if vis_plan and plan.underlag_pa(x, z) != TerrengPlan.Underlag.KART:
+		type = plan.underlag_pa(x, z)
+	match type:
+		TerrengPlan.Underlag.GRUS:
+			return "grus"
 		Arealkart.Type.SAMFERDSEL:
 			return "asfalt"
 		Arealkart.Type.BEBYGD:
@@ -40,9 +61,33 @@ func underlag_pa(x: float, z: float) -> String:
 
 
 ## Setter årstiden for fargene på mark og jorder: dag i året, 1 til 365.
+## Viser en ring på bakken der penselen i terrengmodus treffer. radius 0 skjuler den.
+func vis_pensel(x: float, z: float, radius: float) -> void:
+	if materiale:
+		materiale.set_shader_parameter("pensel", Vector3(x, z, radius))
+
+
 func sett_dag(dag: int) -> void:
 	if materiale:
 		materiale.set_shader_parameter("dag", float(dag))
+
+
+## Bygger kollisjonsflaten på nytt med planen, etter at et strøk er ferdig.
+func oppdater_kollisjon() -> void:
+	if _kollisjonsform == null:
+		return
+	var data := kart.hoyder.duplicate()
+	if vis_plan:
+		var n := kart.punkter_per_side
+		var forskyv := Vector2i(roundi(TerrengPlan.MIN.x + kart.halv), roundi(TerrengPlan.MIN.y + kart.halv))
+		for j in TerrengPlan.STORRELSE:
+			var rad := (j + forskyv.y) * n + forskyv.x
+			var start := j * TerrengPlan.STORRELSE
+			for i in TerrengPlan.STORRELSE:
+				var e := plan.hoyde[start + i]
+				if e != 0.0:
+					data[rad + i] += e
+	_kollisjonsform.map_data = data
 
 
 func _lag_kollisjon() -> void:
@@ -55,6 +100,7 @@ func _lag_kollisjon() -> void:
 	form.map_width = kart.punkter_per_side
 	form.map_depth = kart.punkter_per_side
 	form.map_data = kart.hoyder
+	_kollisjonsform = form
 	var kollisjon := CollisionShape3D.new()
 	kollisjon.shape = form
 	kropp.add_child(kollisjon)
@@ -69,6 +115,11 @@ func _lag_ruter() -> void:
 	materiale.set_shader_parameter("arealkart", ImageTexture.create_from_image(areal.som_bilde()))
 	materiale.set_shader_parameter("punkter_per_side", float(kart.punkter_per_side))
 	materiale.set_shader_parameter("avstand", kart.avstand)
+	materiale.set_shader_parameter("plan_hoyde", plan.hoydetekstur)
+	materiale.set_shader_parameter("plan_underlag", plan.underlagstekstur)
+	materiale.set_shader_parameter("plan_min", TerrengPlan.MIN)
+	materiale.set_shader_parameter("plan_storrelse", float(TerrengPlan.STORRELSE))
+	materiale.set_shader_parameter("bruk_plan", vis_plan)
 
 	var fin := _flate(rutestorrelse)
 	var grov := _flate(rutestorrelse / 8)

@@ -9,6 +9,7 @@ extends Node3D
 @onready var sol: Sol = $Solstyring
 @onready var alternativer: Alternativer = $Alternativer
 @onready var oversikt: Camera3D = $Oversikt
+@onready var redigering: Terrengredigering = $Terrengredigering
 
 const START := Vector2(9, 1) # på tunet foran inngangen til hovedbygningen, meter øst og sør for adressepunktet
 const TUNET := Vector2(25, 8) # omtrent midt mellom de fire byggene
@@ -51,6 +52,17 @@ func _unhandled_key_input(event: InputEvent) -> void:
 	var k := event as InputEventKey
 	if not k.pressed:
 		return
+	if k.physical_keycode == KEY_M:
+		redigering.sett_aktiv(not redigering.aktiv)
+		get_viewport().set_input_as_handled()
+		return
+	if redigering.aktiv:
+		# Tall, Ctrl+Z og Backspace hører til terrengverktøyene i terrengmodus.
+		if redigering.handter_tast(k):
+			get_viewport().set_input_as_handled()
+			return
+		if k.physical_keycode == KEY_O:
+			return
 	match k.physical_keycode:
 		KEY_O:
 			vis_oversikt(not oversikt.current)
@@ -64,6 +76,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
 			sol.dag = wrapi(sol.dag - 7, 1, 366)
 		KEY_TAB:
 			alternativer.sammenlign_med_i_dag = not alternativer.sammenlign_med_i_dag
+			terreng.vis_plan = not alternativer.sammenlign_med_i_dag
 		_:
 			var nr := k.physical_keycode - KEY_1
 			if nr >= 0 and nr < 9 and nr < alternativer.alternativer.size():
@@ -91,7 +104,7 @@ func _vis_utvikling() -> void:
 
 
 func _process(_delta: float) -> void:
-	if oversikt.current:
+	if oversikt.current and not redigering.aktiv:
 		var dreie := 0.0
 		if Input.is_physical_key_pressed(KEY_Q):
 			dreie -= 1.0

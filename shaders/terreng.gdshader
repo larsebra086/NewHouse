@@ -6,6 +6,13 @@ uniform sampler2D arealkart : filter_nearest, repeat_disable;
 uniform float punkter_per_side = 2049.0;
 uniform float avstand = 1.0;
 uniform float dag = 200.0; // dag i året, styrer årstiden
+// Planlagte endringer: høyde i meter og malt underlag (arealtype + 1, 0 = som i kartet).
+uniform sampler2D plan_hoyde : filter_linear, repeat_disable;
+uniform sampler2D plan_underlag : filter_nearest, repeat_disable;
+uniform vec2 plan_min = vec2(-256.0, -256.0);
+uniform float plan_storrelse = 512.0;
+uniform bool bruk_plan = true;
+uniform vec3 pensel = vec3(0.0, 0.0, 0.0); // x, z og radius for penselringen i terrengmodus
 
 varying vec3 verdens_pos;
 
@@ -14,8 +21,14 @@ vec2 til_uv(vec2 xz) {
 	return (xz / avstand + halv / avstand + 0.5) / punkter_per_side;
 }
 
+float plan_endring(vec2 xz) {
+	vec2 q = xz - plan_min;
+	if (!bruk_plan || q.x < -1.0 || q.y < -1.0 || q.x > plan_storrelse || q.y > plan_storrelse) return 0.0;
+	return textureLod(plan_hoyde, (q + 0.5) / plan_storrelse, 0.0).r;
+}
+
 float hoyde(vec2 xz) {
-	return textureLod(hoydekart, til_uv(xz), 0.0).r;
+	return textureLod(hoydekart, til_uv(xz), 0.0).r + plan_endring(xz);
 }
 
 float tilfeldig(vec2 p) {
@@ -79,11 +92,23 @@ vec3 typefarge(int t, vec2 p) {
 		float andel = smoothstep(0.45, 0.62, stoy(p * 0.06) * 0.75 + stoy(p * 0.4) * 0.25);
 		return mix(gress(p, v, fin), grus, andel);
 	}
+	if (t == 10) return gress(p, v, fin) * 1.05;
+	if (t == 11) {
+		vec3 grus = mix(vec3(0.25, 0.23, 0.20), vec3(0.34, 0.32, 0.28), fin) * (0.9 + stoy(p * 0.4) * 0.15);
+		return grus * (0.85 + 0.15 * step(0.25, stoy(p * 19.0)));
+	}
 	if (t == 8) return mix(vec3(0.09, 0.09, 0.10), vec3(0.13, 0.13, 0.14), v) * (0.93 + fin * 0.1);
 	return vec3(0.15, 0.2, 0.1);
 }
 
 int type_i(vec2 rute) {
+	if (bruk_plan) {
+		vec2 q = rute - (punkter_per_side - 1.0) * 0.5 - plan_min;
+		if (q.x >= 0.0 && q.y >= 0.0 && q.x < plan_storrelse && q.y < plan_storrelse) {
+			int malt = int(round(textureLod(plan_underlag, (q + 0.5) / plan_storrelse, 0.0).r * 255.0));
+			if (malt > 0) return malt - 1;
+		}
+	}
 	vec2 uv = (rute + 0.5) / punkter_per_side;
 	return int(round(textureLod(arealkart, uv, 0.0).r * 255.0));
 }
@@ -123,6 +148,13 @@ void fragment() {
 	float sno = max(1.0 - smoothstep(75.0, 105.0, dag), smoothstep(325.0, 345.0, dag));
 	sno *= (1.0 - smoothstep(0.3, 0.55, helning)) * (0.85 + stoy(p * 0.3) * 0.15);
 	farge = mix(farge, vec3(0.80, 0.82, 0.86), sno);
+	// Penselring i terrengmodus.
+	if (pensel.z > 0.0) {
+		float d = abs(distance(p, pensel.xy) - pensel.z);
+		float ring = 1.0 - smoothstep(0.08, 0.25 + pensel.z * 0.01, d);
+		farge = mix(farge, vec3(1.0, 0.85, 0.25), ring);
+		EMISSION = vec3(1.0, 0.8, 0.2) * ring * 0.6;
+	}
 	ALBEDO = farge;
 	ROUGHNESS = mix(0.92, 0.6, sno);
 	SPECULAR = 0.2;

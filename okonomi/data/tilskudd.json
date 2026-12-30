@@ -1,0 +1,12 @@
+{
+  "_om": "Tilskudd fra staten, kr per dekar. Areal- og kulturlandskapstilskudd fra jordbruksavtalen 2025-2026 (endelige satser). Hamar er trolig i arealsone 1 for korn; sjekk dette. RMP er regionalt miljøprogram i Innlandet (anslag). Bunnfradrag trekkes fra hvert år.",
+  "arealsone": 1,
+  "arealtilskudd_korn_kr_daa": 309,
+  "kulturlandskap_kr_daa": 300,
+  "rmp_ingen_hostplying_kr_daa": 110,
+  "bunnfradrag_kr": 6000,
+  "utbetales_maaned": 2,
+  "avlingsskade_grense": 0.70,
+  "avlingsskade_kr_kg": 2.6,
+  "generasjonsskifte_under_35": {"andel": 0.70, "maks_kr": 3000000, "_om": "Gjelder fra 2027 for den som overtar gården og er under 35 år"}
+}

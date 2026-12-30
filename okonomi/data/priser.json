@@ -1,0 +1,16 @@
+{
+  "_om": "Priser og renter som gjelder hele gården. Kilder i kilder.md.",
+  "diesel_kr_l": 15.0,
+  "leid_arbeid_kr_time": 280,
+  "egen_arbeidstime_verdi_kr": 280,
+  "jordleie_kr_daa": 375,
+  "forsikring_kr_daa": 80,
+  "strom_og_admin_kr_aar": 95000,
+  "vedlikehold_jord_grofter_kr_daa": 21,
+  "torking_strom_kr_kg": 0.08,
+  "rente_driftslan": 0.061,
+  "rente_kassekreditt": 0.095,
+  "rente_innskudd": 0.03,
+  "styringsrente": 0.045,
+  "kassekreditt_ramme": 500000
+}

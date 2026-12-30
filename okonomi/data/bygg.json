@@ -1,0 +1,6 @@
+{
+  "_om": "Driftsbygninger. Pris er anslag for ferdig bygg i 2026 uten mva. ibu_kan_soke betyr at Innovasjon Norge kan gi investeringstilskudd (IBU) til bygget. tilskudd_andel er et anslag for hvor stor del de dekker.",
+  "maskinhall": {"navn": "Maskinhall 300 m²", "pris": 1900000, "levetid_aar": 30, "vedlikehold_andel_aar": 0.01, "ibu_kan_soke": false, "tilskudd_andel": 0.0, "effekt": "Maskiner under tak holder lenger: 15 % lavere vedlikehold på maskiner."},
+  "korntorke": {"navn": "Korntørke og silo 300 tonn", "pris": 2600000, "levetid_aar": 25, "vedlikehold_andel_aar": 0.015, "ibu_kan_soke": true, "tilskudd_andel": 0.25, "effekt": "Du tørker kornet selv og slipper tørketrekk hos kjøper: 0,25 kr/kg mer for kornet, men betaler strøm til tørking."},
+  "gjodsellager": {"navn": "Lager for gjødsel og såvare", "pris": 450000, "levetid_aar": 30, "vedlikehold_andel_aar": 0.01, "ibu_kan_soke": true, "tilskudd_andel": 0.25, "effekt": "Kjøp gjødsel tidlig på vinteren: 4 % billigere gjødsel."}
+}

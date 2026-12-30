@@ -1,0 +1,19 @@
+{
+  "_om": "Startsituasjonen på Nyhus gård. Skiftene og arealet er ANSLAG til Lars finner de ekte tallene (gardskart.nibio.no viser jordbruksareal per eiendom). bonitet 1.0 er vanlig jord, høyere er bedre.",
+  "navn": "Nyhus gård",
+  "adresse": "Nyhusgutua 56, 2322 Ridabu",
+  "startaar": 2027,
+  "bank": 400000,
+  "skifter": [
+    {"id": "tunjordet", "navn": "Tunjordet", "daa": 62, "eid": true, "bonitet": 1.05, "vekst": "hvete"},
+    {"id": "nordjordet", "navn": "Nordjordet", "daa": 85, "eid": true, "bonitet": 1.0, "vekst": "bygg"},
+    {"id": "skogkanten", "navn": "Skogkanten", "daa": 38, "eid": true, "bonitet": 0.9, "vekst": "havre"},
+    {"id": "leiejordet", "navn": "Leiejordet ved bekken", "daa": 120, "eid": false, "bonitet": 1.0, "vekst": "bygg"}
+  ],
+  "maskiner": ["traktor_brukt", "plog", "harv"],
+  "bygg": [],
+  "lan": [
+    {"navn": "Gårdslån", "belop": 1800000, "rente": 0.061, "aar": 20, "type": "annuitet"}
+  ],
+  "verdi_jord_og_bygninger": 4500000
+}
